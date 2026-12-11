@@ -1,0 +1,383 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manual Workout Builder — Forge</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="326c81e768a70078===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'lime-accent': '#B4F83A',
+        'on-lime-accent': '#0D1510',
+        'success': '#2EE59D',
+        'on-success': '#002112',
+        'warning': '#FBBB5E',
+        'on-warning': '#291800',
+        'light-primary': '#006C47',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2EE59D',
+        'light-on-primary-container': '#003823',
+        'light-secondary': '#30694D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B3F0CC',
+        'light-on-secondary-container': '#003823',
+        'light-tertiary': '#825500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFBE61',
+        'light-on-tertiary-container': '#291800',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#F3FCF3',
+        'light-on-background': '#151D18',
+        'light-surface': '#F3FCF3',
+        'light-surface-dim': '#D3DCD4',
+        'light-surface-bright': '#F3FCF3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EDF6ED',
+        'light-surface-container': '#E7F0E8',
+        'light-surface-container-high': '#E1EAE2',
+        'light-surface-container-highest': '#DCE5DC',
+        'light-on-surface': '#151D18',
+        'light-surface-variant': '#D6E7DA',
+        'light-on-surface-variant': '#3C4A41',
+        'light-outline': '#6B7B70',
+        'light-outline-variant': '#BACBBE',
+        'light-inverse-surface': '#2A322D',
+        'light-inverse-on-surface': '#EAF3EA',
+        'light-inverse-primary': '#26E19A',
+        'dark-primary': '#78FFBD',
+        'dark-on-primary': '#003823',
+        'dark-primary-container': '#2EE59D',
+        'dark-on-primary-container': '#002112',
+        'dark-secondary': '#98D3B1',
+        'dark-on-secondary': '#003823',
+        'dark-secondary-container': '#155136',
+        'dark-on-secondary-container': '#B3F0CC',
+        'dark-tertiary': '#FFE1BE',
+        'dark-on-tertiary': '#452B00',
+        'dark-tertiary-container': '#FFBE61',
+        'dark-on-tertiary-container': '#291800',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0D1510',
+        'dark-on-background': '#DCE5DC',
+        'dark-surface': '#0D1510',
+        'dark-surface-dim': '#08100B',
+        'dark-surface-bright': '#333B35',
+        'dark-surface-container-lowest': '#08100B',
+        'dark-surface-container-low': '#151D18',
+        'dark-surface-container': '#19211C',
+        'dark-surface-container-high': '#242C26',
+        'dark-surface-container-highest': '#2E3731',
+        'dark-on-surface': '#DCE5DC',
+        'dark-surface-variant': '#3C4A41',
+        'dark-on-surface-variant': '#BACBBE',
+        'dark-outline': '#859589',
+        'dark-outline-variant': '#3C4A41',
+        'dark-inverse-surface': '#DCE5DC',
+        'dark-inverse-on-surface': '#2A322D',
+        'dark-inverse-primary': '#006C47',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .ambient-emerald-glow {
+      background: radial-gradient(90% 42% at 75% 0%, rgba(46, 229, 157, 0.16) 0%, rgba(13, 21, 16, 0) 70%);
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-[430px] mx-auto bg-dark-surface ambient-emerald-glow flex flex-col relative pb-28">
+
+    <!-- Contextual Task Flow Header (Back button, no root tabs) -->
+    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Go back" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface shrink-0 transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-highest" onclick="location.href=&#39;../lift-tracking-exercise-guide/LiftTrackingExerciseGuide.html&#39;">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </button>
+        <div class="flex flex-col">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Custom Session</span>
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Manual Workout</h1>
+        </div>
+      </div>
+
+      <button type="button" class="rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-md py-gutter-xs font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface">
+        Templates
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin flex flex-col gap-gutter-lg">
+
+      <!-- Workout Details Card -->
+      <section aria-label="Workout details">
+        <article data-component-id="card-workout-meta" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="workout-name" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Workout Name</label>
+            <input id="workout-name" type="text" value="Push Day B — Hypertrophy" class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-headline text-title-md px-gutter-md py-gutter-sm focus:border-lime-accent focus:ring-0">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Split Focus</span>
+            <div class="flex items-center gap-gutter-xs overflow-x-auto pb-gutter-xs">
+              <button type="button" class="split-chip shrink-0 rounded-full bg-dark-secondary-container border border-dark-primary text-dark-primary px-gutter-md py-gutter-xs font-label text-label-md">Push</button>
+              <button type="button" class="split-chip shrink-0 rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-md">Pull</button>
+              <button type="button" class="split-chip shrink-0 rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-md">Legs</button>
+              <button type="button" class="split-chip shrink-0 rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-md">Upper</button>
+              <button type="button" class="split-chip shrink-0 rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-md">Full Body</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-md pt-gutter-xs border-t border-dark-outline-variant/60">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-lime-accent" aria-hidden="true">calendar_today</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">Dec 11, 2026</span>
+            </div>
+            <div class="flex items-center justify-end gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">schedule</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">Est. 45 min</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Planned Exercises List -->
+      <section aria-label="Exercises in workout" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Exercises (3)</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">10 total sets</span>
+        </div>
+
+        <!-- Exercise 1 -->
+        <article data-component-id="card-exercise-item-1" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Barbell Overhead Press</h3>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Shoulders · Compound</span>
+            </div>
+            <button type="button" aria-label="Remove Barbell Overhead Press" class="p-gutter-xs text-dark-on-surface-variant hover:text-dark-error">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete_outline</span>
+            </button>
+          </header>
+
+          <div class="grid grid-cols-4 gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="ex1-sets" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Sets</label>
+              <input id="ex1-sets" type="number" value="4" class="w-full rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-mono text-mono-md px-gutter-sm py-gutter-xs text-center tabular-nums">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="ex1-reps" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Reps</label>
+              <input id="ex1-reps" type="number" value="8" class="w-full rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-mono text-mono-md px-gutter-sm py-gutter-xs text-center tabular-nums">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="ex1-kg" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">kg</label>
+              <input id="ex1-kg" type="number" step="2.5" value="52.5" class="w-full rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-mono text-mono-md px-gutter-sm py-gutter-xs text-center tabular-nums">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="ex1-rir" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">RIR</label>
+              <input id="ex1-rir" type="number" value="2" class="w-full rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-primary font-mono text-mono-md px-gutter-sm py-gutter-xs text-center tabular-nums">
+            </div>
+          </div>
+        </article>
+
+        <!-- Exercise 2 -->
+        <article data-component-id="card-exercise-item-2" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Dumbbell Lateral Raise</h3>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Side Delts · Isolation</span>
+            </div>
+            <button type="button" aria-label="Remove Dumbbell Lateral Raise" class="p-gutter-xs text-dark-on-surface-variant hover:text-dark-error">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete_outline</span>
+            </button>
+          </header>
+
+          <div class="grid grid-cols-4 gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="ex2-sets" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Sets</label>
+              <input id="ex2-sets" type="number" value="3" class="w-full rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-mono text-mono-md px-gutter-sm py-gutter-xs text-center tabular-nums">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="ex2-reps" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Reps</label>
+              <input id="ex2-reps" type="number" value="14" class="w-full rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-mono text-mono-md px-gutter-sm py-gutter-xs text-center tabular-nums">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="ex2-kg" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">kg</label>
+              <input id="ex2-kg" type="number" step="1" value="12" class="w-full rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-mono text-mono-md px-gutter-sm py-gutter-xs text-center tabular-nums">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="ex2-rir" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">RIR</label>
+              <input id="ex2-rir" type="number" value="1" class="w-full rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-primary font-mono text-mono-md px-gutter-sm py-gutter-xs text-center tabular-nums">
+            </div>
+          </div>
+        </article>
+
+        <!-- Exercise 3 -->
+        <article data-component-id="card-exercise-item-3" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Weighted Dip</h3>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Chest &amp; Triceps · Compound</span>
+            </div>
+            <button type="button" aria-label="Remove Weighted Dip" class="p-gutter-xs text-dark-on-surface-variant hover:text-dark-error">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete_outline</span>
+            </button>
+          </header>
+
+          <div class="grid grid-cols-4 gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="ex3-sets" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Sets</label>
+              <input id="ex3-sets" type="number" value="3" class="w-full rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-mono text-mono-md px-gutter-sm py-gutter-xs text-center tabular-nums">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="ex3-reps" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Reps</label>
+              <input id="ex3-reps" type="number" value="10" class="w-full rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-mono text-mono-md px-gutter-sm py-gutter-xs text-center tabular-nums">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="ex3-kg" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">kg</label>
+              <input id="ex3-kg" type="number" step="2.5" value="15" class="w-full rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-mono text-mono-md px-gutter-sm py-gutter-xs text-center tabular-nums">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="ex3-rir" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">RIR</label>
+              <input id="ex3-rir" type="number" value="2" class="w-full rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-primary font-mono text-mono-md px-gutter-sm py-gutter-xs text-center tabular-nums">
+            </div>
+          </div>
+        </article>
+
+        <!-- Quick Add Exercise Picker -->
+        <div class="rounded-lg bg-dark-surface-container-low border border-dashed border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-dark-on-surface-variant" aria-hidden="true">search</span>
+            <label for="exercise-search" class="sr-only">Search exercise library</label>
+            <input id="exercise-search" type="text" placeholder="Search exercises to add..." class="w-full bg-transparent border-0 text-dark-on-surface placeholder-dark-outline font-body text-body-md p-0 focus:ring-0">
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm pt-gutter-xs border-t border-dark-outline-variant/60">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Incline Cable Fly</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Chest · Isolation</span>
+              </div>
+              <button type="button" class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-md py-gutter-xs text-lime-accent font-label text-label-md hover:bg-dark-surface-container-highest">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">add</span>
+                <span>Add</span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Rope Overhead Extension</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Triceps · Isolation</span>
+              </div>
+              <button type="button" class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-md py-gutter-xs text-lime-accent font-label text-label-md hover:bg-dark-surface-container-highest">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">add</span>
+                <span>Add</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom Save CTA -->
+    <footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-30 px-page-margin pb-gutter-lg pt-gutter-md bg-gradient-to-t from-dark-surface via-dark-surface to-transparent flex flex-col gap-gutter-xs">
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-gradient-to-r from-lime-accent to-dark-primary-container text-on-lime-accent px-gutter-xl py-gutter-md font-label transition-transform duration-state-change ease-state-change active:scale-95" onclick="location.href=&#39;../lift-tracking-exercise-guide/LiftTrackingExerciseGuide.html&#39;">
+        <span data-design-text-token="label-lg" class="text-label-lg">Save Workout (+30 XP)</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    document.querySelectorAll('.split-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.split-chip').forEach((c) => {
+          c.className = 'split-chip shrink-0 rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-md';
+        });
+        chip.className = 'split-chip shrink-0 rounded-full bg-dark-secondary-container border border-dark-primary text-dark-primary px-gutter-md py-gutter-xs font-label text-label-md';
+      });
+    });
+  </script>
+
+
+</body></html>

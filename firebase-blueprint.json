@@ -1,0 +1,407 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Athlete profile, level/XP progression, streak, and active nutrition goal mode.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the athlete.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Athlete display name.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Avatar image URL.",
+          "maxLength": 512
+        },
+        "goalMode": {
+          "type": "string",
+          "enum": ["Fat Loss", "Lean Recomp", "Muscle Gain"],
+          "description": "Active nutrition goal mode."
+        },
+        "xp": {
+          "type": "integer",
+          "description": "Total accumulated experience points."
+        },
+        "level": {
+          "type": "integer",
+          "description": "Current strength level."
+        },
+        "streakDays": {
+          "type": "integer",
+          "description": "Current consecutive check-in/training streak in days."
+        },
+        "currentWeightKg": {
+          "type": "number",
+          "description": "Latest recorded body weight in kilograms."
+        },
+        "seeded": {
+          "type": "boolean",
+          "description": "Whether initial starter records have been seeded."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "photoUrl",
+        "goalMode",
+        "xp",
+        "level",
+        "streakDays",
+        "currentWeightKg",
+        "seeded",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Workout": {
+      "title": "Workout",
+      "description": "A planned or completed workout session with bounded exercise prescriptions.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Owner UID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Workout session title.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "split": {
+          "type": "string",
+          "enum": ["Push", "Pull", "Legs", "Upper", "Full Body"],
+          "description": "Training split focus."
+        },
+        "dateStr": {
+          "type": "string",
+          "description": "ISO calendar date (YYYY-MM-DD).",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "durationMin": {
+          "type": "integer",
+          "description": "Estimated workout duration in minutes."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the workout session has been completed."
+        },
+        "exercises": {
+          "type": "array",
+          "description": "Bounded list (max 15) of prescribed exercises."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "split",
+        "dateStr",
+        "durationMin",
+        "completed",
+        "exercises",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LiftSet": {
+      "title": "LiftSet",
+      "description": "An individual logged strength set with weight (kg), reps, RIR, and PR status.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "workoutId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "exerciseName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "weightKg": {
+          "type": "number"
+        },
+        "reps": {
+          "type": "integer"
+        },
+        "rir": {
+          "type": "integer"
+        },
+        "isPr": {
+          "type": "boolean"
+        },
+        "dateStr": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "workoutId",
+        "exerciseName",
+        "weightKg",
+        "reps",
+        "rir",
+        "isPr",
+        "dateStr",
+        "createdAt"
+      ]
+    },
+    "WeightLog": {
+      "title": "WeightLog",
+      "description": "A body weight entry in kilograms.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "weightKg": {
+          "type": "number"
+        },
+        "deltaKg": {
+          "type": "number"
+        },
+        "dateStr": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "timeStr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "weightKg",
+        "deltaKg",
+        "dateStr",
+        "timeStr",
+        "note",
+        "createdAt"
+      ]
+    },
+    "ProgressPhoto": {
+      "title": "ProgressPhoto",
+      "description": "Metadata for a dated physique check-in photo.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dateStr": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "weightKg": {
+          "type": "number"
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "dateStr",
+        "label",
+        "weightKg",
+        "imageUrl",
+        "note",
+        "createdAt"
+      ]
+    },
+    "MealLog": {
+      "title": "MealLog",
+      "description": "A logged meal with protein, carbs, fat, and calories.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "proteinG": {
+          "type": "integer"
+        },
+        "carbsG": {
+          "type": "integer"
+        },
+        "fatG": {
+          "type": "integer"
+        },
+        "calories": {
+          "type": "integer"
+        },
+        "dateStr": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "proteinG",
+        "carbsG",
+        "fatG",
+        "calories",
+        "dateStr",
+        "createdAt"
+      ]
+    },
+    "XpEvent": {
+      "title": "XpEvent",
+      "description": "Immutable XP progression audit event.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "subtitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "xpAmount": {
+          "type": "integer"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["pr", "workout", "checkin", "set", "weighin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "subtitle",
+        "xpAmount",
+        "category",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Root athlete profile and XP state."
+    },
+    "/users/{userId}/workouts/{workoutId}": {
+      "schema": { "$ref": "#/entities/Workout" },
+      "description": "Athlete planned and completed workout sessions."
+    },
+    "/users/{userId}/liftSets/{setId}": {
+      "schema": { "$ref": "#/entities/LiftSet" },
+      "description": "Logged sets across exercises."
+    },
+    "/users/{userId}/weightLogs/{logId}": {
+      "schema": { "$ref": "#/entities/WeightLog" },
+      "description": "Dated body weight entries in kg."
+    },
+    "/users/{userId}/progressPhotos/{photoId}": {
+      "schema": { "$ref": "#/entities/ProgressPhoto" },
+      "description": "Dated physique check-in photo metadata."
+    },
+    "/users/{userId}/meals/{mealId}": {
+      "schema": { "$ref": "#/entities/MealLog" },
+      "description": "Logged daily meals and macro breakdown."
+    },
+    "/users/{userId}/xpEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/XpEvent" },
+      "description": "Recent XP earning ledger."
+    }
+  }
+}

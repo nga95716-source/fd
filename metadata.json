@@ -1,0 +1,6 @@
+{
+  "name": "Forge",
+  "description": "Track every kilogram across strength lifts, body weight check-ins, daily macros, and level-up milestones.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

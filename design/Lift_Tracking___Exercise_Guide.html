@@ -1,0 +1,417 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lift Tracking &amp; Exercise Guide — Forge</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="326c81e768a70078===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'lime-accent': '#B4F83A',
+        'on-lime-accent': '#0D1510',
+        'success': '#2EE59D',
+        'on-success': '#002112',
+        'warning': '#FBBB5E',
+        'on-warning': '#291800',
+        'light-primary': '#006C47',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2EE59D',
+        'light-on-primary-container': '#003823',
+        'light-secondary': '#30694D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B3F0CC',
+        'light-on-secondary-container': '#003823',
+        'light-tertiary': '#825500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFBE61',
+        'light-on-tertiary-container': '#291800',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#F3FCF3',
+        'light-on-background': '#151D18',
+        'light-surface': '#F3FCF3',
+        'light-surface-dim': '#D3DCD4',
+        'light-surface-bright': '#F3FCF3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EDF6ED',
+        'light-surface-container': '#E7F0E8',
+        'light-surface-container-high': '#E1EAE2',
+        'light-surface-container-highest': '#DCE5DC',
+        'light-on-surface': '#151D18',
+        'light-surface-variant': '#D6E7DA',
+        'light-on-surface-variant': '#3C4A41',
+        'light-outline': '#6B7B70',
+        'light-outline-variant': '#BACBBE',
+        'light-inverse-surface': '#2A322D',
+        'light-inverse-on-surface': '#EAF3EA',
+        'light-inverse-primary': '#26E19A',
+        'dark-primary': '#78FFBD',
+        'dark-on-primary': '#003823',
+        'dark-primary-container': '#2EE59D',
+        'dark-on-primary-container': '#002112',
+        'dark-secondary': '#98D3B1',
+        'dark-on-secondary': '#003823',
+        'dark-secondary-container': '#155136',
+        'dark-on-secondary-container': '#B3F0CC',
+        'dark-tertiary': '#FFE1BE',
+        'dark-on-tertiary': '#452B00',
+        'dark-tertiary-container': '#FFBE61',
+        'dark-on-tertiary-container': '#291800',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0D1510',
+        'dark-on-background': '#DCE5DC',
+        'dark-surface': '#0D1510',
+        'dark-surface-dim': '#08100B',
+        'dark-surface-bright': '#333B35',
+        'dark-surface-container-lowest': '#08100B',
+        'dark-surface-container-low': '#151D18',
+        'dark-surface-container': '#19211C',
+        'dark-surface-container-high': '#242C26',
+        'dark-surface-container-highest': '#2E3731',
+        'dark-on-surface': '#DCE5DC',
+        'dark-surface-variant': '#3C4A41',
+        'dark-on-surface-variant': '#BACBBE',
+        'dark-outline': '#859589',
+        'dark-outline-variant': '#3C4A41',
+        'dark-inverse-surface': '#DCE5DC',
+        'dark-inverse-on-surface': '#2A322D',
+        'dark-inverse-primary': '#006C47',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .ambient-emerald-glow {
+      background: radial-gradient(90% 42% at 75% 0%, rgba(46, 229, 157, 0.16) 0%, rgba(13, 21, 16, 0) 70%);
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-[430px] mx-auto bg-dark-surface ambient-emerald-glow flex flex-col relative pb-28">
+
+    <!-- Top Header -->
+    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Upper Body Power</span>
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-dark-on-surface">Lifts &amp; Form</h1>
+      </div>
+
+      <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" id="manual-workout-btn" class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface px-gutter-md py-gutter-sm shrink-0 transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-highest" onclick="location.href=&#39;../manual-workout-builder/ManualWorkoutBuilder.html&#39;">
+        <span class="material-symbols-outlined text-label-lg text-lime-accent" aria-hidden="true">add</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Manual Workout</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin flex flex-col gap-gutter-lg">
+
+      <!-- Exercise Video & Form Guide Card -->
+      <section aria-label="Exercise form guide">
+        <article data-component-id="card-form-guide" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-dark-surface-container border border-dark-outline-variant overflow-hidden flex flex-col">
+          <!-- Video / Form Player -->
+          <div class="relative h-48 w-full bg-dark-surface-dim">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBUBrZKDXJ2dhtM60sognakIb2N24wox4Wlydk3at9vm3_CFwOKESO6IU2L_jV-EQT3UNRapzbZpBnymbz9U4eEiwwS-PDORW2a3k3hOVq6KFQlojyTRzG3ziOtKOe8CJe0E0uSJb8Amuq84UPzBM_O0TmHnPKXNG7Cdh3d-EWcvB5hehURsIoIEWgSRU8UPu2dWcBmNpkaDyMOpcZqAxHWURmYV-siEEqpSUOZXq2pbKHVtWb4AyhroDVvcio" alt="Barbell bench press form demonstration" class="w-full h-full object-cover" data-stitch-original-src="8eea71af9fcca60a===../../images/exercise_bench_form.jpg">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark-surface-container via-dark-surface-dim/35 to-dark-surface-dim/40"></div>
+
+            <!-- Top Controls -->
+            <div class="absolute top-gutter-md left-gutter-md right-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-dim/85 border border-dark-outline-variant px-gutter-sm py-gutter-xs">
+                <span class="material-symbols-outlined text-label-md text-lime-accent" aria-hidden="true">emoji_events</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">PR 85.0 kg</span>
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-secondary-container border border-dark-primary px-gutter-sm py-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary">Form Guide</span>
+              </span>
+            </div>
+
+            <!-- Center Play Button -->
+            <button type="button" aria-label="Play exercise form video" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-dark-surface-dim/80 border border-dark-outline-variant text-dark-on-surface flex items-center justify-center transition-transform duration-state-change ease-state-change hover:scale-105">
+              <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+            </button>
+
+            <!-- Scrubber Bar -->
+            <div class="absolute bottom-gutter-sm left-gutter-md right-gutter-md flex items-center gap-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">00:42</span>
+              <div class="flex-1 h-1.5 rounded-full bg-dark-surface-container-highest overflow-hidden">
+                <div class="h-full w-[56%] rounded-full bg-lime-accent"></div>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">01:15</span>
+            </div>
+          </div>
+
+          <!-- Exercise Title & Form Cues -->
+          <div class="p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Barbell Bench Press</h2>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Chest · Compound · Target 2 RIR</span>
+              </div>
+              <button type="button" id="toggle-cues-btn" class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-md py-gutter-xs text-dark-primary">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Cues</span>
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">expand_less</span>
+              </button>
+            </div>
+
+            <div id="form-cues-panel" class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant/70 p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-start gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-lime-accent tabular-nums">01</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">Pin shoulder blades down and back; keep feet planted flat.</p>
+              </div>
+              <div class="flex items-start gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-lime-accent tabular-nums">02</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">Lower the bar to mid-chest over 2 seconds with elbows at 45°.</p>
+              </div>
+              <div class="flex items-start gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-lime-accent tabular-nums">03</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">Drive straight up and stop with 1–2 reps in reserve (RIR).</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Active Set Logger (kg, Reps, RIR) -->
+      <section aria-label="Log sets" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Log Sets</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">+15 XP per set</span>
+        </div>
+
+        <article data-component-id="card-set-logger" data-component-type="card" data-component-variant="action" class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <!-- Column Headers -->
+          <div class="grid grid-cols-12 gap-gutter-sm items-center text-dark-on-surface-variant pb-gutter-xs border-b border-dark-outline-variant/60">
+            <span data-design-text-token="label-sm" class="col-span-2 font-label text-label-sm">Set</span>
+            <span data-design-text-token="label-sm" class="col-span-3 font-label text-label-sm">Weight</span>
+            <span data-design-text-token="label-sm" class="col-span-3 font-label text-label-sm">Reps</span>
+            <span data-design-text-token="label-sm" class="col-span-2 font-label text-label-sm">RIR</span>
+            <span data-design-text-token="label-sm" class="col-span-2 font-label text-label-sm text-right">Done</span>
+          </div>
+
+          <!-- Completed Set 1 -->
+          <div class="grid grid-cols-12 gap-gutter-sm items-center">
+            <span data-design-text-token="mono-md" class="col-span-2 font-mono text-mono-md text-dark-on-surface-variant tabular-nums">01</span>
+            <span data-design-text-token="mono-md" class="col-span-3 font-mono text-mono-md text-dark-on-surface tabular-nums">80.0 kg</span>
+            <span data-design-text-token="mono-md" class="col-span-3 font-mono text-mono-md text-dark-on-surface tabular-nums">8</span>
+            <span class="col-span-2 inline-flex justify-start">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm rounded-full bg-dark-secondary-container text-dark-primary px-gutter-sm py-gutter-xs tabular-nums">2</span>
+            </span>
+            <div class="col-span-2 flex justify-end">
+              <button type="button" aria-label="Set 1 completed" class="w-8 h-8 rounded-full bg-lime-accent text-on-lime-accent flex items-center justify-center">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">check</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Completed Set 2 -->
+          <div class="grid grid-cols-12 gap-gutter-sm items-center">
+            <span data-design-text-token="mono-md" class="col-span-2 font-mono text-mono-md text-dark-on-surface-variant tabular-nums">02</span>
+            <span data-design-text-token="mono-md" class="col-span-3 font-mono text-mono-md text-dark-on-surface tabular-nums">82.5 kg</span>
+            <span data-design-text-token="mono-md" class="col-span-3 font-mono text-mono-md text-dark-on-surface tabular-nums">6</span>
+            <span class="col-span-2 inline-flex justify-start">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm rounded-full bg-dark-secondary-container text-dark-primary px-gutter-sm py-gutter-xs tabular-nums">2</span>
+            </span>
+            <div class="col-span-2 flex justify-end">
+              <button type="button" aria-label="Set 2 completed" class="w-8 h-8 rounded-full bg-lime-accent text-on-lime-accent flex items-center justify-center">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">check</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Editable Set 3 -->
+          <div class="rounded-md bg-dark-surface-container-low border border-dark-primary/50 p-gutter-sm flex flex-col gap-gutter-sm">
+            <div class="grid grid-cols-12 gap-gutter-sm items-center">
+              <span data-design-text-token="mono-md" class="col-span-2 font-mono text-mono-md text-lime-accent tabular-nums">03</span>
+              <div class="col-span-4">
+                <label for="set-weight" class="sr-only">Weight in kg</label>
+                <input id="set-weight" type="number" step="2.5" value="82.5" class="w-full rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-mono text-mono-md px-gutter-sm py-gutter-xs tabular-nums focus:border-lime-accent focus:ring-0">
+              </div>
+              <div class="col-span-3">
+                <label for="set-reps" class="sr-only">Reps</label>
+                <input id="set-reps" type="number" value="6" class="w-full rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-mono text-mono-md px-gutter-sm py-gutter-xs tabular-nums focus:border-lime-accent focus:ring-0">
+              </div>
+              <div class="col-span-3 flex justify-end">
+                <button type="button" id="complete-set-btn" class="w-full rounded-full bg-lime-accent text-on-lime-accent py-gutter-xs font-label text-label-md transition-transform duration-state-change ease-state-change active:scale-95">
+                  Log
+                </button>
+              </div>
+            </div>
+
+            <!-- RIR Quick Picker -->
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Select RIR (Reps in Reserve)</span>
+              <div class="flex items-center gap-gutter-xs" role="group" aria-label="RIR selector">
+                <button type="button" data-rir="0" class="rir-btn rounded-full px-gutter-sm py-gutter-xs font-mono text-mono-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface-variant">0</button>
+                <button type="button" data-rir="1" class="rir-btn rounded-full px-gutter-sm py-gutter-xs font-mono text-mono-sm bg-dark-secondary-container border border-dark-primary text-dark-primary">1</button>
+                <button type="button" data-rir="2" class="rir-btn rounded-full px-gutter-sm py-gutter-xs font-mono text-mono-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface-variant">2</button>
+                <button type="button" data-rir="3" class="rir-btn rounded-full px-gutter-sm py-gutter-xs font-mono text-mono-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface-variant">3+</button>
+              </div>
+            </div>
+          </div>
+
+          <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface px-gutter-lg py-gutter-sm font-label">
+              <span class="material-symbols-outlined text-label-lg text-lime-accent" aria-hidden="true">add</span>
+              <span data-design-text-token="label-md" class="text-label-md">Add Set</span>
+            </button>
+
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-gradient-to-r from-lime-accent to-dark-primary-container text-on-lime-accent px-gutter-xl py-gutter-sm font-label transition-transform duration-state-change ease-state-change active:scale-95">
+              <span data-design-text-token="label-lg" class="text-label-lg">Finish Exercise</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Up Next in Session -->
+      <section aria-label="Up next exercises" class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Up Next</h2>
+
+        <a href="#incline-db-press" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high">
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Incline Dumbbell Press</h3>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">3 sets · 30.0 kg × 10 @ 1 RIR</span>
+          </div>
+          <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">play_circle</span>
+        </a>
+
+        <a href="#cable-pushdown" data-component-id="card-interactive-next" data-component-type="card" data-component-variant="interactive" class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high">
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Cable Tricep Pushdown</h3>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">3 sets · 27.5 kg × 12 @ 2 RIR</span>
+          </div>
+          <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">play_circle</span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Floating Bottom Navigation (Shell Parity with Home) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-30 px-page-margin pb-gutter-md pt-gutter-sm bg-gradient-to-t from-dark-surface via-dark-surface/95 to-transparent">
+      <div class="rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-lg py-gutter-sm flex items-center justify-between">
+        <a href="../progress-level-up-home/ProgressLevelUpHome.html" class="flex flex-col items-center gap-gutter-xs text-dark-on-surface-variant hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+        </a>
+
+        <a href="../lift-tracking-exercise-guide/LiftTrackingExerciseGuide.html" aria-current="page" class="flex flex-col items-center gap-gutter-xs text-dark-on-surface">
+          <span class="material-symbols-outlined text-title-lg text-lime-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">fitness_center</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Lifts</span>
+        </a>
+
+        <button type="button" aria-label="Quick log workout, weight, or photo" class="-mt-6 w-14 h-14 rounded-full bg-lime-accent text-on-lime-accent border-4 border-dark-surface flex items-center justify-center transition-transform duration-state-change ease-state-change active:scale-95" onclick="location.href=&#39;../quick-log-sheet/QuickLogSheet.html&#39;">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add</span>
+        </button>
+
+        <a href="../body-weight-progress-photos/BodyWeightProgressPhotos.html" class="flex flex-col items-center gap-gutter-xs text-dark-on-surface-variant hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">monitor_weight</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Body</span>
+        </a>
+
+        <a href="../macros-meal-ideas/MacrosMealIdeas.html" class="flex flex-col items-center gap-gutter-xs text-dark-on-surface-variant hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">pie_chart</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Macros</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    const cuesBtn = document.getElementById('toggle-cues-btn');
+    const cuesPanel = document.getElementById('form-cues-panel');
+    if (cuesBtn && cuesPanel) {
+      cuesBtn.addEventListener('click', () => {
+        cuesPanel.classList.toggle('hidden');
+      });
+    }
+
+    document.querySelectorAll('.rir-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.rir-btn').forEach((b) => {
+          b.className = 'rir-btn rounded-full px-gutter-sm py-gutter-xs font-mono text-mono-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface-variant';
+        });
+        btn.className = 'rir-btn rounded-full px-gutter-sm py-gutter-xs font-mono text-mono-sm bg-dark-secondary-container border border-dark-primary text-dark-primary';
+      });
+    });
+  </script>
+
+
+</body></html>

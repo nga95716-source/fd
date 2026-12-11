@@ -1,0 +1,465 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress &amp; Level-Up Home — Forge</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="326c81e768a70078===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'lime-accent': '#B4F83A',
+        'on-lime-accent': '#0D1510',
+        'success': '#2EE59D',
+        'on-success': '#002112',
+        'warning': '#FBBB5E',
+        'on-warning': '#291800',
+        'light-primary': '#006C47',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2EE59D',
+        'light-on-primary-container': '#003823',
+        'light-secondary': '#30694D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B3F0CC',
+        'light-on-secondary-container': '#003823',
+        'light-tertiary': '#825500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFBE61',
+        'light-on-tertiary-container': '#291800',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#F3FCF3',
+        'light-on-background': '#151D18',
+        'light-surface': '#F3FCF3',
+        'light-surface-dim': '#D3DCD4',
+        'light-surface-bright': '#F3FCF3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EDF6ED',
+        'light-surface-container': '#E7F0E8',
+        'light-surface-container-high': '#E1EAE2',
+        'light-surface-container-highest': '#DCE5DC',
+        'light-on-surface': '#151D18',
+        'light-surface-variant': '#D6E7DA',
+        'light-on-surface-variant': '#3C4A41',
+        'light-outline': '#6B7B70',
+        'light-outline-variant': '#BACBBE',
+        'light-inverse-surface': '#2A322D',
+        'light-inverse-on-surface': '#EAF3EA',
+        'light-inverse-primary': '#26E19A',
+        'dark-primary': '#78FFBD',
+        'dark-on-primary': '#003823',
+        'dark-primary-container': '#2EE59D',
+        'dark-on-primary-container': '#002112',
+        'dark-secondary': '#98D3B1',
+        'dark-on-secondary': '#003823',
+        'dark-secondary-container': '#155136',
+        'dark-on-secondary-container': '#B3F0CC',
+        'dark-tertiary': '#FFE1BE',
+        'dark-on-tertiary': '#452B00',
+        'dark-tertiary-container': '#FFBE61',
+        'dark-on-tertiary-container': '#291800',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0D1510',
+        'dark-on-background': '#DCE5DC',
+        'dark-surface': '#0D1510',
+        'dark-surface-dim': '#08100B',
+        'dark-surface-bright': '#333B35',
+        'dark-surface-container-lowest': '#08100B',
+        'dark-surface-container-low': '#151D18',
+        'dark-surface-container': '#19211C',
+        'dark-surface-container-high': '#242C26',
+        'dark-surface-container-highest': '#2E3731',
+        'dark-on-surface': '#DCE5DC',
+        'dark-surface-variant': '#3C4A41',
+        'dark-on-surface-variant': '#BACBBE',
+        'dark-outline': '#859589',
+        'dark-outline-variant': '#3C4A41',
+        'dark-inverse-surface': '#DCE5DC',
+        'dark-inverse-on-surface': '#2A322D',
+        'dark-inverse-primary': '#006C47',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .ambient-emerald-glow {
+      background: radial-gradient(90% 42% at 75% 0%, rgba(46, 229, 157, 0.16) 0%, rgba(13, 21, 16, 0) 70%);
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-[430px] mx-auto bg-dark-surface ambient-emerald-glow flex flex-col relative pb-28">
+
+    <!-- Top Header -->
+    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Hello Alex</span>
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-dark-on-surface text-balance">Track Every Kilogram</h1>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" aria-label="14 day streak" class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-sm py-gutter-xs tabular-nums">
+          <span class="material-symbols-outlined text-label-lg text-lime-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface">14d</span>
+        </span>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCu2dUaJJvyW1aJ_vdejAzLdu5eTgbXX1jyiz6rIgW8ew632DNDAwD028nw47DMylZhzYkvPWbAzjbCWG2QzaBimSPtBiADyWjmjNl-hG5_7AjoPuoQGpjIZBIXrK1U2BngkrWXEJ-W2oeHLzQsIhrzwrI6ftLTunlUSZOV7lJyZqvfofvCCg0J-FCzCyrsqE0_mVsQFSTHrB4ZiYAgRdBNCzcEISeyA8QzwZ245Guc5BPtSH9fj7S7JQ" alt="Alex profile" class="w-10 h-10 rounded-full object-cover border-2 border-dark-primary" data-stitch-original-src="4670c04bb3b22536===../../images/avatar_athlete.jpg">
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin flex flex-col gap-gutter-lg">
+
+      <!-- Weekly Calendar Strip -->
+      <section aria-label="Weekly training schedule" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <button type="button" aria-label="Previous week" class="p-gutter-xs text-dark-on-surface-variant hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+          </button>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">December 2026</span>
+          <button type="button" aria-label="Next week" class="p-gutter-xs text-dark-on-surface-variant hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-7 gap-gutter-xs text-center">
+          <div class="flex flex-col items-center gap-gutter-xs py-gutter-sm rounded-full bg-dark-surface-container-low border border-dark-outline-variant">
+            <span class="w-1.5 h-1.5 rounded-full bg-transparent"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">S</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">06</span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs py-gutter-sm rounded-full bg-dark-surface-container-low border border-dark-outline-variant">
+            <span class="w-1.5 h-1.5 rounded-full bg-lime-accent"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">M</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">07</span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs py-gutter-sm rounded-full bg-dark-surface-container-low border border-dark-outline-variant">
+            <span class="w-1.5 h-1.5 rounded-full bg-lime-accent"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">T</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">08</span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs py-gutter-sm rounded-full bg-dark-surface-container-low border border-dark-outline-variant">
+            <span class="w-1.5 h-1.5 rounded-full bg-transparent"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">W</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">09</span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs py-gutter-sm rounded-full bg-dark-surface-container-low border border-dark-outline-variant">
+            <span class="w-1.5 h-1.5 rounded-full bg-lime-accent"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">T</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">10</span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs py-gutter-sm rounded-full bg-dark-secondary-container border-2 border-lime-accent">
+            <span class="w-1.5 h-1.5 rounded-full bg-lime-accent"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary">F</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface font-semibold tabular-nums">11</span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs py-gutter-sm rounded-full bg-dark-surface-container-low border border-dark-outline-variant">
+            <span class="w-1.5 h-1.5 rounded-full bg-transparent"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">S</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">12</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Level-Up & XP Progression Banner -->
+      <section aria-label="Level progression">
+        <div class="rounded-xl bg-gradient-to-r from-lime-accent to-dark-primary-container text-on-lime-accent p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md flex-1 min-w-0">
+            <div class="w-11 h-11 rounded-full bg-on-lime-accent text-lime-accent flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">emoji_events</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="title-md" class="font-headline text-title-md text-on-lime-accent font-bold">Level 12 · Iron Tier</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-lime-accent tabular-nums">1,420 / 2,000 XP</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-on-lime-accent/20 overflow-hidden">
+                <div class="h-full rounded-full bg-on-lime-accent w-[71%]"></div>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-lime-accent">+50 XP per PR · 580 XP to Level 13</span>
+            </div>
+          </div>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="View level milestones" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface text-dark-on-surface shrink-0 transition-transform duration-state-change ease-state-change active:scale-95" onclick="location.href=&#39;../level-up-milestones/LevelUpMilestones.html&#39;">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Body Weight (kg) & Progress Photos Grid -->
+      <section aria-label="Body weight and progress photos" class="grid grid-cols-2 gap-gutter-md items-stretch">
+        <!-- Body Weight Card -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Body Weight</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">-0.4 kg</span>
+          </header>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <p data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-dark-on-surface tabular-nums">74.8 kg</p>
+            <svg viewBox="0 0 120 28" class="w-full h-7 text-dark-primary" fill="none" aria-label="Weight trend down 0.4 kg over 7 days">
+              <polyline points="2,8 22,11 42,10 62,16 82,15 102,20 118,22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+            </svg>
+          </div>
+
+          <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface px-gutter-md py-gutter-xs transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-highest">
+            <span class="material-symbols-outlined text-label-lg text-lime-accent" aria-hidden="true">add</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Log kg</span>
+          </button>
+        </article>
+
+        <!-- Progress Photo Card -->
+        <a href="../body-weight-progress-photos/BodyWeightProgressPhotos.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high">
+          <div class="relative w-full h-24 rounded-md overflow-hidden bg-dark-surface-container-low">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAl_3onmfWtFph1H4ap4powQGI5oHwYexGuyGFNhDA6R0vhgnlvN3DN2btPoi39XX45gNOz1uow7cBk-m8S6n1GSV9I3sXAhRZ2tIEENJAPNo9IUoXe8l-YAsZ3_Wnbgytzf6NmSNeSDoS7w-XZNUY3JYmxJjfL03f8K73impxEYgPsf5B34iXVjQnxSigpxGSmZVLG4hRbjs-eHFqTBt1OvqRa6w_rTd74gXQobY1-0jrAsdj61arKyNookIvj9W8k" alt="Progress check-in from Dec 04" class="w-full h-full object-cover" data-stitch-original-src="4633f19f9670a131===../../images/progress_checkin_thumb.jpg">
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-dark-surface-dim/90 to-transparent px-gutter-sm py-gutter-xs flex items-center justify-between">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">Dec 04</span>
+              <span class="material-symbols-outlined text-label-lg text-lime-accent" aria-hidden="true">photo_camera</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-xs px-gutter-xs">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Photos</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">6 check-ins</span>
+            </div>
+            <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">chevron_right</span>
+          </div>
+        </a>
+      </section>
+
+      <!-- Today's Workout & Lift Logger Section -->
+      <section aria-label="Today&#39;s workout" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Today&#39;s Lift</h2>
+          <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface px-gutter-md py-gutter-xs transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-highest" onclick="location.href=&#39;../manual-workout-builder/ManualWorkoutBuilder.html&#39;">
+            <span class="material-symbols-outlined text-label-lg text-lime-accent" aria-hidden="true">add</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Manual Workout</span>
+          </button>
+        </div>
+
+        <!-- Split Filter Chips -->
+        <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs">
+          <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="shrink-0 inline-flex items-center justify-center rounded-full bg-dark-secondary-container border border-dark-primary text-dark-primary px-gutter-lg py-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md">All</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="shrink-0 inline-flex items-center justify-center rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant px-gutter-lg py-gutter-xs hover:bg-dark-surface-container-high">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Push</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="shrink-0 inline-flex items-center justify-center rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant px-gutter-lg py-gutter-xs hover:bg-dark-surface-container-high">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Pull</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="shrink-0 inline-flex items-center justify-center rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant px-gutter-lg py-gutter-xs hover:bg-dark-surface-container-high">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Legs</span>
+          </button>
+        </div>
+
+        <!-- Featured Workout Card -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl bg-dark-surface-container border border-dark-outline-variant overflow-hidden flex flex-col">
+          <div class="relative h-36 w-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDjU8c92GzVFDQNjcOrTWU22EN0AqNNxdTTh8hDEsxTYTXNwdpZOIAHfpjuKI9eaaeZJ8EFVn5JeinIO-mNjzMqyvmWdtkD-JiUftB4tZZyVRKyTgzDeQeAbEJNlbAlxY7QvSImhErGmcumcr2yDhQ2Od5KdL224uZLhALB-S4VYq7ko1auppZCbjLH14rf5v8cBTH09IJdNyr97qbFKUzm-d4EjiCS-ByO09AENTIGO1BXf4RoTb9IXXAlcdnE" alt="Upper Body Power dumbbell bench press" class="w-full h-full object-cover" data-stitch-original-src="67ea605ecb6bb891===../../images/workout_upper_power.jpg">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark-surface-container via-dark-surface-dim/50 to-transparent"></div>
+            <div class="absolute top-gutter-md left-gutter-md right-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-dim/85 border border-dark-outline-variant px-gutter-sm py-gutter-xs">
+                <span class="material-symbols-outlined text-label-md text-lime-accent" aria-hidden="true">schedule</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">45 min</span>
+              </span>
+              <button type="button" class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-dim/85 border border-dark-outline-variant px-gutter-sm py-gutter-xs text-dark-primary hover:bg-dark-surface-container-high">
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">play_circle</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Form Guide</span>
+              </button>
+            </div>
+            <div class="absolute bottom-gutter-sm left-gutter-lg right-gutter-lg">
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Upper Body Power</h3>
+            </div>
+          </div>
+
+          <div class="p-gutter-lg flex flex-col gap-gutter-md">
+            <!-- Lift Preview Rows -->
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm py-gutter-xs border-b border-dark-outline-variant/60">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">Barbell Bench Press</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-primary tabular-nums">82.5 kg × 6 @ 2 RIR</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm py-gutter-xs">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">Incline DB Press</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">30.0 kg × 10 @ 1 RIR</span>
+              </div>
+            </div>
+
+            <footer class="flex items-center justify-between gap-gutter-sm">
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-gradient-to-r from-lime-accent to-dark-primary-container text-on-lime-accent px-gutter-xl py-gutter-md font-label transition-transform duration-state-change ease-state-change active:scale-95" onclick="location.href=&#39;../lift-tracking-exercise-guide/LiftTrackingExerciseGuide.html&#39;">
+                <span data-design-text-token="label-lg" class="text-label-lg">Start &amp; Log Lifts</span>
+              </button>
+            </footer>
+          </div>
+        </article>
+      </section>
+
+      <!-- Daily Macros & Idea Card -->
+      <section aria-label="Daily macros">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Daily Macros</h2>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Lean Recomp · 510 kcal left</span>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-lime-accent tabular-nums">1,940 / 2,450</span>
+          </header>
+
+          <div class="grid grid-cols-3 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Protein</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">148g</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-dark-surface-container-highest overflow-hidden">
+                <div class="h-full rounded-full bg-lime-accent w-[85%]"></div>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">of 175g</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Carbs</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">210g</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-dark-surface-container-highest overflow-hidden">
+                <div class="h-full rounded-full bg-dark-primary-container w-[81%]"></div>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">of 260g</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Fat</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">54g</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-dark-surface-container-highest overflow-hidden">
+                <div class="h-full rounded-full bg-warning w-[77%]"></div>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">of 70g</span>
+            </div>
+          </div>
+
+          <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant/70 px-gutter-md py-gutter-sm flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-lime-accent shrink-0 mt-0.5" aria-hidden="true">lightbulb</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+              27g protein left: 200g Greek yogurt + 1 scoop whey or 120g grilled chicken hits your target.
+            </p>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Floating Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-30 px-page-margin pb-gutter-md pt-gutter-sm bg-gradient-to-t from-dark-surface via-dark-surface/95 to-transparent">
+      <div class="rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-lg py-gutter-sm flex items-center justify-between">
+        <a href="../progress-level-up-home/ProgressLevelUpHome.html" aria-current="page" class="flex flex-col items-center gap-gutter-xs text-dark-on-surface">
+          <span class="material-symbols-outlined text-title-lg text-lime-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Home</span>
+        </a>
+
+        <a href="../lift-tracking-exercise-guide/LiftTrackingExerciseGuide.html" class="flex flex-col items-center gap-gutter-xs text-dark-on-surface-variant hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">fitness_center</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Lifts</span>
+        </a>
+
+        <button type="button" aria-label="Quick log workout, weight, or photo" class="-mt-6 w-14 h-14 rounded-full bg-lime-accent text-on-lime-accent border-4 border-dark-surface flex items-center justify-center transition-transform duration-state-change ease-state-change active:scale-95" onclick="location.href=&#39;../quick-log-sheet/QuickLogSheet.html&#39;">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add</span>
+        </button>
+
+        <a href="../body-weight-progress-photos/BodyWeightProgressPhotos.html" class="flex flex-col items-center gap-gutter-xs text-dark-on-surface-variant hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">monitor_weight</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Body</span>
+        </a>
+
+        <a href="../macros-meal-ideas/MacrosMealIdeas.html" class="flex flex-col items-center gap-gutter-xs text-dark-on-surface-variant hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">pie_chart</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Macros</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>

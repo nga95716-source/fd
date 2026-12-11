@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick Log Sheet — Forge</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="326c81e768a70078===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'lime-accent': '#B4F83A',
+        'on-lime-accent': '#0D1510',
+        'success': '#2EE59D',
+        'on-success': '#002112',
+        'warning': '#FBBB5E',
+        'on-warning': '#291800',
+        'light-primary': '#006C47',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2EE59D',
+        'light-on-primary-container': '#003823',
+        'light-secondary': '#30694D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B3F0CC',
+        'light-on-secondary-container': '#003823',
+        'light-tertiary': '#825500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFBE61',
+        'light-on-tertiary-container': '#291800',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#F3FCF3',
+        'light-on-background': '#151D18',
+        'light-surface': '#F3FCF3',
+        'light-surface-dim': '#D3DCD4',
+        'light-surface-bright': '#F3FCF3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EDF6ED',
+        'light-surface-container': '#E7F0E8',
+        'light-surface-container-high': '#E1EAE2',
+        'light-surface-container-highest': '#DCE5DC',
+        'light-on-surface': '#151D18',
+        'light-surface-variant': '#D6E7DA',
+        'light-on-surface-variant': '#3C4A41',
+        'light-outline': '#6B7B70',
+        'light-outline-variant': '#BACBBE',
+        'light-inverse-surface': '#2A322D',
+        'light-inverse-on-surface': '#EAF3EA',
+        'light-inverse-primary': '#26E19A',
+        'dark-primary': '#78FFBD',
+        'dark-on-primary': '#003823',
+        'dark-primary-container': '#2EE59D',
+        'dark-on-primary-container': '#002112',
+        'dark-secondary': '#98D3B1',
+        'dark-on-secondary': '#003823',
+        'dark-secondary-container': '#155136',
+        'dark-on-secondary-container': '#B3F0CC',
+        'dark-tertiary': '#FFE1BE',
+        'dark-on-tertiary': '#452B00',
+        'dark-tertiary-container': '#FFBE61',
+        'dark-on-tertiary-container': '#291800',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0D1510',
+        'dark-on-background': '#DCE5DC',
+        'dark-surface': '#0D1510',
+        'dark-surface-dim': '#08100B',
+        'dark-surface-bright': '#333B35',
+        'dark-surface-container-lowest': '#08100B',
+        'dark-surface-container-low': '#151D18',
+        'dark-surface-container': '#19211C',
+        'dark-surface-container-high': '#242C26',
+        'dark-surface-container-highest': '#2E3731',
+        'dark-on-surface': '#DCE5DC',
+        'dark-surface-variant': '#3C4A41',
+        'dark-on-surface-variant': '#BACBBE',
+        'dark-outline': '#859589',
+        'dark-outline-variant': '#3C4A41',
+        'dark-inverse-surface': '#DCE5DC',
+        'dark-inverse-on-surface': '#2A322D',
+        'dark-inverse-primary': '#006C47',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-[430px] mx-auto bg-dark-surface-dim flex flex-col justify-between relative">
+
+    <!-- Dimmed Background Context -->
+    <div aria-hidden="true" class="px-page-margin pt-gutter-xl pb-gutter-lg opacity-35 flex flex-col gap-gutter-md select-none pointer-events-none">
+      <div class="flex items-center justify-between">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-dark-on-surface-variant">Hello Alex</span>
+          <span class="font-headline text-headline-lg-mobile text-dark-on-surface">Track Every Kilogram</span>
+        </div>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCu2dUaJJvyW1aJ_vdejAzLdu5eTgbXX1jyiz6rIgW8ew632DNDAwD028nw47DMylZhzYkvPWbAzjbCWG2QzaBimSPtBiADyWjmjNl-hG5_7AjoPuoQGpjIZBIXrK1U2BngkrWXEJ-W2oeHLzQsIhrzwrI6ftLTunlUSZOV7lJyZqvfofvCCg0J-FCzCyrsqE0_mVsQFSTHrB4ZiYAgRdBNCzcEISeyA8QzwZ245Guc5BPtSH9fj7S7JQ" alt class="w-10 h-10 rounded-full object-cover border border-dark-outline-variant" data-stitch-original-src="4670c04bb3b22536===../../images/avatar_athlete.jpg">
+      </div>
+
+      <div class="rounded-xl bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex items-center justify-between">
+        <span class="font-headline text-title-md text-dark-on-surface">Level 12 · Iron Tier</span>
+        <span class="font-mono text-mono-sm text-dark-primary tabular-nums">1,420 / 2,000 XP</span>
+      </div>
+    </div>
+
+    <!-- Bottom Sheet Overlay -->
+    <section aria-label="Quick log menu" class="w-full rounded-t-xl bg-dark-surface-container border-t border-dark-outline-variant px-page-margin pt-gutter-md pb-gutter-xl flex flex-col gap-gutter-lg">
+      <!-- Drag Handle -->
+      <div class="w-12 h-1.5 rounded-full bg-dark-outline-variant mx-auto"></div>
+
+      <!-- Sheet Header -->
+      <header class="flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary">Instant Entry</span>
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Quick Log</h1>
+        </div>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close quick log" onclick="location.href=&#39;../progress-level-up-home/ProgressLevelUpHome.html&#39;" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-highest">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <!-- Inline Fast Weigh-In (kg) -->
+      <article data-component-id="card-quick-weight" data-component-type="card" data-component-variant="action" class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Today&#39;s Weigh-In</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-lime-accent tabular-nums">+15 XP</span>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" id="dec-kg" aria-label="Decrease 0.1 kg" class="w-9 h-9 rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface flex items-center justify-center font-mono text-title-md">-</button>
+            <span id="kg-display" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-dark-on-surface tabular-nums min-w-[96px] text-center">74.8 kg</span>
+            <button type="button" id="inc-kg" aria-label="Increase 0.1 kg" class="w-9 h-9 rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface flex items-center justify-center font-mono text-title-md">+</button>
+          </div>
+
+          <a href="../body-weight-progress-photos/BodyWeightProgressPhotos.html" class="inline-flex items-center justify-center rounded-full bg-lime-accent text-on-lime-accent px-gutter-lg py-gutter-sm font-label text-label-md">
+            Save kg
+          </a>
+        </div>
+      </article>
+
+      <!-- 4 Action Destinations -->
+      <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+        <a href="../manual-workout-builder/ManualWorkoutBuilder.html" data-component-id="card-action-workout" data-component-type="card" data-component-variant="interactive" class="h-full rounded-lg bg-dark-surface-container-high border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-lime-accent transition-colors duration-state-change ease-state-change">
+          <div class="flex items-center justify-between">
+            <span class="material-symbols-outlined text-headline-md text-lime-accent" aria-hidden="true">fitness_center</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">+30 XP</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Manual Workout</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Build sets, kg &amp; RIR</span>
+          </div>
+        </a>
+
+        <a href="../body-weight-progress-photos/BodyWeightProgressPhotos.html" data-component-id="card-action-photo" data-component-type="card" data-component-variant="interactive" class="h-full rounded-lg bg-dark-surface-container-high border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-dark-primary transition-colors duration-state-change ease-state-change">
+          <div class="flex items-center justify-between">
+            <span class="material-symbols-outlined text-headline-md text-dark-primary" aria-hidden="true">photo_camera</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">+20 XP</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Progress Photo</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Dated body check-in</span>
+          </div>
+        </a>
+
+        <a href="../lift-tracking-exercise-guide/LiftTrackingExerciseGuide.html" data-component-id="card-action-lift" data-component-type="card" data-component-variant="interactive" class="h-full rounded-lg bg-dark-surface-container-high border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-dark-primary transition-colors duration-state-change ease-state-change">
+          <div class="flex items-center justify-between">
+            <span class="material-symbols-outlined text-headline-md text-dark-primary" aria-hidden="true">play_circle</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">+15 XP/set</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Log Lift Set</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Track kg, reps &amp; form</span>
+          </div>
+        </a>
+
+        <a href="../macros-meal-ideas/MacrosMealIdeas.html" data-component-id="card-action-macros" data-component-type="card" data-component-variant="interactive" class="h-full rounded-lg bg-dark-surface-container-high border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-warning transition-colors duration-state-change ease-state-change">
+          <div class="flex items-center justify-between">
+            <span class="material-symbols-outlined text-headline-md text-warning" aria-hidden="true">pie_chart</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">510 kcal</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Log Meal</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Track P / C / F &amp; ideas</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    let kg = 74.8;
+    const display = document.getElementById('kg-display');
+    document.getElementById('dec-kg')?.addEventListener('click', () => {
+      kg = Math.max(30, +(kg - 0.1).toFixed(1));
+      if (display) display.textContent = kg.toFixed(1) + ' kg';
+    });
+    document.getElementById('inc-kg')?.addEventListener('click', () => {
+      kg = Math.min(250, +(kg + 0.1).toFixed(1));
+      if (display) display.textContent = kg.toFixed(1) + ' kg';
+    });
+  </script>
+
+
+</body></html>
