@@ -58,7 +58,7 @@ service cloud.firestore {
         && data.level is int && data.level >= 1 && data.level <= 999
         && data.streakDays is int && data.streakDays >= 0 && data.streakDays <= 36500
         && (data.currentWeightKg is int || data.currentWeightKg is float)
-        && data.currentWeightKg >= 20 && data.currentWeightKg <= 400
+        && (data.currentWeightKg == 0 || (data.currentWeightKg >= 20 && data.currentWeightKg <= 400))
         && data.seeded is bool
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
@@ -282,7 +282,7 @@ service cloud.firestore {
           && incoming().createdAt == request.time
           && parentUserExistsAfter(userId);
         allow update: if false;
-        allow delete: if false;
+        allow delete: if isValidId(userId) && isValidId(eventId) && isOwner(userId) && parentUserExists(userId);
       }
     }
   }

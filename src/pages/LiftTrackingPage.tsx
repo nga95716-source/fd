@@ -1,7 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useForge } from '../context/ForgeContext';
 import { EXERCISE_LIBRARY, STITCH_IMAGES } from '../data/seedData';
+import { SLIDE_EASE } from '../lib/motion';
+import { getLocalVideoObjectUrl, parseVideoSource } from '../lib/videoStorage';
 import type { AppRoute } from '../types/forge';
+import { AddCustomExerciseModal } from '../components/AddCustomExerciseModal';
 import { MaterialIcon } from '../components/MaterialIcon';
 import { ResilientImage } from '../components/ResilientImage';
 
@@ -14,8 +18,17 @@ export const LiftTrackingPage: React.FC<LiftTrackingPageProps> = ({
   activeWorkoutId,
   onNavigate,
 }) => {
-  const { workouts, liftSets, logLiftSet, completeWorkout, showToast } =
-    useForge();
+  const {
+    workouts,
+    liftSets,
+    logLiftSet,
+    deleteLiftSet,
+    completeWorkout,
+    addExerciseToWorkout,
+    updateWorkoutExercise,
+    saveCustomExercise,
+    showToast,
+  } = useForge();
 
   const activeWorkout = useMemo(
     () => workouts.find((w) => w.id === activeWorkoutId) ?? workouts[0],
@@ -26,6 +39,10 @@ export const LiftTrackingPage: React.FC<LiftTrackingPageProps> = ({
   const [cuesOpen, setCuesOpen] = useState(true);
   const [isPlaying, setIsPlaying] = useState(false);
   const [playSeconds, setPlaySeconds] = useState(42);
+  const [resolvedVideoSrc, setResolvedVideoSrc] = useState<string | null>(null);
+  const [exerciseModalMode, setExerciseModalMode] = useState<
+    'closed' | 'add' | 'edit'
+  >('closed');
   const totalSeconds = 75;
 
   const activeExercise =
@@ -56,12 +73,32 @@ export const LiftTrackingPage: React.FC<LiftTrackingPageProps> = ({
   }, [activeExercise]);
 
   useEffect(() => {
-    if (!isPlaying) return;
+    setIsPlaying(false);
+    let active = true;
+    if (!activeExercise?.videoUrl) {
+      setResolvedVideoSrc(null);
+      return;
+    }
+    void getLocalVideoObjectUrl(activeExercise.videoUrl).then((src) => {
+      if (active) setResolvedVideoSrc(src);
+    });
+    return () => {
+      active = false;
+    };
+  }, [activeExercise?.id, activeExercise?.videoUrl]);
+
+  const parsedVideo = useMemo(
+    () => parseVideoSource(activeExercise?.videoUrl, resolvedVideoSrc),
+    [activeExercise?.videoUrl, resolvedVideoSrc],
+  );
+
+  useEffect(() => {
+    if (!isPlaying || parsedVideo) return;
     const timer = window.setInterval(() => {
       setPlaySeconds((prev) => (prev >= totalSeconds ? 0 : prev + 1));
     }, 1000);
     return () => window.clearInterval(timer);
-  }, [isPlaying]);
+  }, [isPlaying, parsedVideo]);
 
   const libraryMeta = useMemo(() => {
     if (!activeExercise) return EXERCISE_LIBRARY[0];
@@ -85,13 +122,17 @@ export const LiftTrackingPage: React.FC<LiftTrackingPageProps> = ({
   }, [activeExercise, activeWorkout, liftSets]);
 
   const currentPrKg = useMemo(() => {
-    const basePr = activeExercise?.prKg ?? libraryMeta.prKg;
-    const loggedMax = exerciseSets.reduce(
+    if (!activeExercise) return 0;
+    const basePr = activeExercise.prKg ?? libraryMeta.prKg ?? 0;
+    const allSetsForExercise = liftSets.filter(
+      (s) => s.exerciseName.toLowerCase() === activeExercise.name.toLowerCase(),
+    );
+    const loggedMax = allSetsForExercise.reduce(
       (max, s) => Math.max(max, s.weightKg),
       0,
     );
     return Math.max(basePr, loggedMax);
-  }, [activeExercise?.prKg, exerciseSets, libraryMeta.prKg]);
+  }, [activeExercise, liftSets, libraryMeta.prKg]);
 
   const cuesList = activeExercise?.cues ?? libraryMeta.cues;
   const guideImage =
@@ -178,14 +219,26 @@ export const LiftTrackingPage: React.FC<LiftTrackingPageProps> = ({
           </h1>
         </div>
 
-        <button
-          type="button"
-          onClick={() => onNavigate('manual-workout')}
-          className="min-h-[44px] inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface px-gutter-md py-gutter-sm shrink-0 transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-highest whitespace-nowrap"
-        >
-          <MaterialIcon name="add" className="text-label-lg text-lime-accent" />
-          <span className="font-label text-label-md">Manual Workout</span>
-        </button>
+        <div className="flex items-center gap-gutter-xs shrink-0">
+          {!activeWorkout.completed && (
+            <button
+              type="button"
+              onClick={() => setExerciseModalMode('add')}
+              className="min-h-[44px] inline-flex items-center gap-gutter-xs rounded-full bg-lime-accent text-on-lime-accent px-gutter-md py-gutter-sm shrink-0 transition-transform duration-state-change ease-state-change active:scale-95 whitespace-nowrap"
+            >
+              <MaterialIcon name="add" className="text-label-lg" />
+              <span className="font-label text-label-md">Exercise</span>
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => onNavigate('manual-workout')}
+            className="min-h-[44px] inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface px-gutter-md py-gutter-sm shrink-0 transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-highest whitespace-nowrap"
+          >
+            <MaterialIcon name="playlist_add" className="text-label-lg text-lime-accent" />
+            <span className="font-label text-label-md">New Plan</span>
+          </button>
+        </div>
       </header>
 
       {/* Main Content */}
@@ -195,129 +248,207 @@ export const LiftTrackingPage: React.FC<LiftTrackingPageProps> = ({
           aria-label="Exercise form guide"
           className="lg:col-span-6 flex flex-col gap-gutter-md"
         >
-          <article className="rounded-xl bg-dark-surface-container border border-dark-outline-variant overflow-hidden flex flex-col">
-            {/* Video / Form Player */}
-            <div className="relative h-48 lg:h-60 w-full bg-dark-surface-dim">
-              <ResilientImage
-                src={guideImage}
-                alt={`${activeExercise.name} form demonstration`}
-                fallbackIcon="fitness_center"
-                fallbackLabel={activeExercise.name}
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-dark-surface-container via-dark-surface-dim/35 to-dark-surface-dim/40" />
-
-              {/* Top Controls */}
-              <div className="absolute top-gutter-md left-gutter-md right-gutter-md flex items-center justify-between gap-gutter-sm">
-                <span className="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-dim/85 border border-dark-outline-variant px-gutter-sm py-gutter-xs">
-                  <MaterialIcon
-                    name="emoji_events"
-                    className="text-label-md text-lime-accent"
+          <AnimatePresence mode="wait">
+            <motion.article
+              key={activeExercise.id}
+              initial={{ opacity: 0, x: 18 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -18 }}
+              transition={{ duration: 0.2, ease: SLIDE_EASE }}
+              className="rounded-xl bg-dark-surface-container border border-dark-outline-variant overflow-hidden flex flex-col"
+            >
+              {/* Video / Form Player */}
+              <div className="relative h-52 lg:h-64 w-full bg-dark-surface-dim">
+                {parsedVideo?.kind === 'native' ? (
+                  <video
+                    controls
+                    playsInline
+                    preload="metadata"
+                    poster={guideImage}
+                    src={parsedVideo.src}
+                    className="w-full h-full object-cover"
                   />
-                  <span className="font-mono text-mono-sm text-dark-on-surface tabular-nums">
-                    PR {currentPrKg.toFixed(1)} kg
-                  </span>
-                </span>
-                <span className="inline-flex items-center gap-gutter-xs rounded-full bg-dark-secondary-container border border-dark-primary px-gutter-sm py-gutter-xs">
-                  <span className="font-label text-label-sm text-dark-primary">
-                    Form Guide
-                  </span>
-                </span>
-              </div>
-
-              {/* Center Play Button */}
-              <button
-                type="button"
-                aria-label={
-                  isPlaying
-                    ? 'Pause exercise form video'
-                    : 'Play exercise form video'
-                }
-                onClick={() => setIsPlaying((p) => !p)}
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-dark-surface-dim/80 border border-dark-outline-variant text-dark-on-surface flex items-center justify-center transition-transform duration-state-change ease-state-change hover:scale-105"
-              >
-                <MaterialIcon
-                  name={isPlaying ? 'pause' : 'play_arrow'}
-                  filled
-                  className="text-headline-md"
-                />
-              </button>
-
-              {/* Scrubber Bar */}
-              <div className="absolute bottom-gutter-sm left-gutter-md right-gutter-md flex items-center gap-gutter-sm">
-                <span className="font-mono text-mono-sm text-dark-on-surface tabular-nums">
-                  {formatTimer(playSeconds)}
-                </span>
-                <button
-                  type="button"
-                  aria-label="Scrub form video timeline"
-                  onClick={(e) => {
-                    const rect = e.currentTarget.getBoundingClientRect();
-                    const pct = Math.min(
-                      1,
-                      Math.max(0, (e.clientX - rect.left) / rect.width),
-                    );
-                    setPlaySeconds(Math.round(pct * totalSeconds));
-                  }}
-                  className="flex-1 h-2 py-0.5 flex items-center cursor-pointer"
-                >
-                  <div className="w-full h-1.5 rounded-full bg-dark-surface-container-highest overflow-hidden">
-                    <div
-                      className="h-full rounded-full bg-lime-accent transition-all duration-150"
-                      style={{
-                        width: `${Math.round((playSeconds / totalSeconds) * 100)}%`,
-                      }}
+                ) : (parsedVideo?.kind === 'youtube' ||
+                    parsedVideo?.kind === 'vimeo') &&
+                  isPlaying ? (
+                  <iframe
+                    src={parsedVideo.embedUrl}
+                    title={`${activeExercise.name} form video`}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    className="w-full h-full border-0"
+                  />
+                ) : (
+                  <>
+                    <ResilientImage
+                      src={guideImage}
+                      alt={`${activeExercise.name} form demonstration`}
+                      fallbackIcon="fitness_center"
+                      fallbackLabel={activeExercise.name}
+                      className="w-full h-full object-cover"
                     />
-                  </div>
-                </button>
-                <span className="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">
-                  {formatTimer(totalSeconds)}
-                </span>
-              </div>
-            </div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-dark-surface-container via-dark-surface-dim/35 to-dark-surface-dim/40" />
 
-            {/* Exercise Title & Form Cues */}
-            <div className="p-gutter-lg flex flex-col gap-gutter-md">
-              <div className="flex items-start justify-between gap-gutter-sm">
-                <div className="flex flex-col gap-gutter-xs">
-                  <h2 className="font-headline text-headline-md text-dark-on-surface">
-                    {activeExercise.name}
-                  </h2>
-                  <span className="font-label text-label-md text-dark-on-surface-variant">
-                    {activeExercise.muscleGroup} · {activeExercise.category} ·
-                    Target {activeExercise.rir} RIR
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setCuesOpen((o) => !o)}
-                  aria-expanded={cuesOpen}
-                  className="min-h-[36px] inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-md py-gutter-xs text-dark-primary whitespace-nowrap shrink-0"
-                >
-                  <span className="font-label text-label-sm">Cues</span>
-                  <MaterialIcon
-                    name={cuesOpen ? 'expand_less' : 'expand_more'}
-                    className="text-label-lg"
-                  />
-                </button>
-              </div>
-
-              {cuesOpen && (
-                <div className="rounded-md bg-dark-surface-container-low border border-dark-outline-variant/70 p-gutter-md flex flex-col gap-gutter-sm">
-                  {cuesList.map((cue, idx) => (
-                    <div key={cue} className="flex items-start gap-gutter-sm">
-                      <span className="font-mono text-mono-sm text-lime-accent tabular-nums">
-                        {String(idx + 1).padStart(2, '0')}
+                    {/* Top Controls */}
+                    <div className="absolute top-gutter-md left-gutter-md right-gutter-md flex items-center justify-between gap-gutter-sm">
+                      <span className="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-dim/85 border border-dark-outline-variant px-gutter-sm py-gutter-xs">
+                        <MaterialIcon
+                          name="emoji_events"
+                          className="text-label-md text-lime-accent"
+                        />
+                        <span className="font-mono text-mono-sm text-dark-on-surface tabular-nums">
+                          {currentPrKg > 0
+                            ? `PR ${currentPrKg.toFixed(1)} kg`
+                            : 'No PR yet'}
+                        </span>
                       </span>
-                      <p className="font-body text-body-md text-dark-on-surface-variant text-pretty">
-                        {cue}
-                      </p>
+                      <span className="inline-flex items-center gap-gutter-xs rounded-full bg-dark-secondary-container border border-dark-primary px-gutter-sm py-gutter-xs">
+                        <span className="font-label text-label-sm text-dark-primary">
+                          {parsedVideo ? 'Custom Video' : 'Form Guide'}
+                        </span>
+                      </span>
                     </div>
-                  ))}
+
+                    {parsedVideo?.kind === 'external' ? (
+                      <a
+                        href={parsedVideo.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 min-h-[44px] inline-flex items-center gap-2 rounded-full bg-lime-accent text-on-lime-accent px-5 py-2.5 font-label text-label-md transition-transform hover:scale-105"
+                      >
+                        <MaterialIcon name="play_arrow" filled className="text-title-lg" />
+                        <span>Watch Video</span>
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        aria-label={
+                          isPlaying
+                            ? 'Pause exercise form video'
+                            : 'Play exercise form video'
+                        }
+                        onClick={() => setIsPlaying((p) => !p)}
+                        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-dark-surface-dim/80 border border-dark-outline-variant text-dark-on-surface flex items-center justify-center transition-transform duration-state-change ease-state-change hover:scale-105"
+                      >
+                        <MaterialIcon
+                          name={isPlaying ? 'pause' : 'play_arrow'}
+                          filled
+                          className="text-headline-md"
+                        />
+                      </button>
+                    )}
+
+                    {/* Scrubber Bar (shown for guide preview) */}
+                    {!parsedVideo && (
+                      <div className="absolute bottom-gutter-sm left-gutter-md right-gutter-md flex items-center gap-gutter-sm">
+                        <span className="font-mono text-mono-sm text-dark-on-surface tabular-nums">
+                          {formatTimer(playSeconds)}
+                        </span>
+                        <button
+                          type="button"
+                          aria-label="Scrub form video timeline"
+                          onClick={(e) => {
+                            const rect = e.currentTarget.getBoundingClientRect();
+                            const pct = Math.min(
+                              1,
+                              Math.max(0, (e.clientX - rect.left) / rect.width),
+                            );
+                            setPlaySeconds(Math.round(pct * totalSeconds));
+                          }}
+                          className="flex-1 h-2 py-0.5 flex items-center cursor-pointer"
+                        >
+                          <div className="w-full h-1.5 rounded-full bg-dark-surface-container-highest overflow-hidden">
+                            <div
+                              className="h-full rounded-full bg-lime-accent transition-all duration-150"
+                              style={{
+                                width: `${Math.round((playSeconds / totalSeconds) * 100)}%`,
+                              }}
+                            />
+                          </div>
+                        </button>
+                        <span className="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">
+                          {formatTimer(totalSeconds)}
+                        </span>
+                      </div>
+                    )}
+                  </>
+                )}
+              </div>
+
+              {/* Exercise Title, Note & Form Cues */}
+              <div className="p-gutter-lg flex flex-col gap-gutter-md">
+                <div className="flex items-start justify-between gap-gutter-sm">
+                  <div className="flex flex-col gap-gutter-xs min-w-0">
+                    <h2 className="font-headline text-headline-md text-dark-on-surface">
+                      {activeExercise.name}
+                    </h2>
+                    <span className="font-label text-label-md text-dark-on-surface-variant">
+                      {activeExercise.muscleGroup} · {activeExercise.category} ·
+                      Target {activeExercise.rir} RIR
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-gutter-xs shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setExerciseModalMode('edit')}
+                      className="min-h-[36px] inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-sm py-gutter-xs text-lime-accent hover:border-lime-accent whitespace-nowrap shrink-0"
+                    >
+                      <MaterialIcon name="edit_note" className="text-label-lg" />
+                      <span className="font-label text-label-sm">
+                        Note / Video
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setCuesOpen((o) => !o)}
+                      aria-expanded={cuesOpen}
+                      className="min-h-[36px] inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-md py-gutter-xs text-dark-primary whitespace-nowrap shrink-0"
+                    >
+                      <span className="font-label text-label-sm">Cues</span>
+                      <MaterialIcon
+                        name={cuesOpen ? 'expand_less' : 'expand_more'}
+                        className="text-label-lg"
+                      />
+                    </button>
+                  </div>
                 </div>
-              )}
-            </div>
-          </article>
+
+                {activeExercise.note && (
+                  <div className="rounded-md bg-dark-secondary-container/35 border border-dark-primary/35 p-gutter-md flex flex-col gap-gutter-xs">
+                    <span className="font-label text-label-sm text-dark-primary">
+                      Your Note
+                    </span>
+                    <p className="font-body text-body-md text-dark-on-surface text-pretty">
+                      {activeExercise.note}
+                    </p>
+                  </div>
+                )}
+
+                <AnimatePresence initial={false}>
+                  {cuesOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.18, ease: SLIDE_EASE }}
+                      className="rounded-md bg-dark-surface-container-low border border-dark-outline-variant/70 p-gutter-md flex flex-col gap-gutter-sm"
+                    >
+                      {cuesList.map((cue, idx) => (
+                        <div key={cue} className="flex items-start gap-gutter-sm">
+                          <span className="font-mono text-mono-sm text-lime-accent tabular-nums">
+                            {String(idx + 1).padStart(2, '0')}
+                          </span>
+                          <p className="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                            {cue}
+                          </p>
+                        </div>
+                      ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            </motion.article>
+          </AnimatePresence>
         </section>
 
         {/* Right Column: Active Set Logger + Up Next */}
@@ -367,13 +498,21 @@ export const LiftTrackingPage: React.FC<LiftTrackingPageProps> = ({
                       {s.rir}
                     </span>
                   </span>
-                  <div className="col-span-2 flex justify-end">
+                  <div className="col-span-2 flex items-center justify-end gap-1">
                     <span
                       aria-label={`Set ${idx + 1} completed`}
-                      className="w-8 h-8 rounded-full bg-lime-accent text-on-lime-accent flex items-center justify-center"
+                      className="w-8 h-8 rounded-full bg-lime-accent text-on-lime-accent flex items-center justify-center shrink-0"
                     >
                       <MaterialIcon name="check" className="text-label-lg" />
                     </span>
+                    <button
+                      type="button"
+                      aria-label={`Remove set ${idx + 1}`}
+                      onClick={() => void deleteLiftSet(s.id)}
+                      className="w-7 h-7 rounded-full flex items-center justify-center text-dark-on-surface-variant hover:text-dark-error"
+                    >
+                      <MaterialIcon name="close" className="text-label-md" />
+                    </button>
                   </div>
                 </div>
               ))}
@@ -538,6 +677,8 @@ export const LiftTrackingPage: React.FC<LiftTrackingPageProps> = ({
                     <span className="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">
                       {ex.sets} sets · {ex.weightKg.toFixed(1)} kg × {ex.reps} @{' '}
                       {ex.rir} RIR
+                      {ex.note ? ' · Note' : ''}
+                      {ex.videoUrl ? ' · Video' : ''}
                     </span>
                   </div>
                   <MaterialIcon
@@ -550,6 +691,29 @@ export const LiftTrackingPage: React.FC<LiftTrackingPageProps> = ({
           )}
         </div>
       </main>
+
+      <AddCustomExerciseModal
+        open={exerciseModalMode !== 'closed'}
+        onClose={() => setExerciseModalMode('closed')}
+        editingExercise={exerciseModalMode === 'edit' ? activeExercise : null}
+        onSaveExercise={async (savedEx, shouldSaveToLib, libraryItem) => {
+          if (exerciseModalMode === 'edit') {
+            await updateWorkoutExercise(activeWorkout.id, activeExercise.id, {
+              note: savedEx.note ?? '',
+              videoUrl: savedEx.videoUrl ?? '',
+            });
+            return;
+          }
+          const nextIdx = activeWorkout.exercises.length;
+          await addExerciseToWorkout(activeWorkout.id, savedEx);
+          if (shouldSaveToLib && libraryItem) {
+            saveCustomExercise(libraryItem);
+          }
+          if (nextIdx < 15) {
+            setSelectedExIdx(nextIdx);
+          }
+        }}
+      />
     </div>
   );
 };

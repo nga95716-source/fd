@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { GOAL_TARGETS } from '../data/seedData';
+import { AnimatePresence, motion } from 'motion/react';
+import { getTodayDateStr, GOAL_TARGETS } from '../data/seedData';
 import { useForge } from '../context/ForgeContext';
+import { sheetBackdropVariants, sheetPanelVariants } from '../lib/motion';
 import type { AppRoute } from '../types/forge';
 import { MaterialIcon } from './MaterialIcon';
 
@@ -20,17 +22,20 @@ export const QuickLogSheetModal: React.FC<QuickLogSheetModalProps> = ({
   onOpenLogMeal,
 }) => {
   const { profile, meals, logWeight } = useForge();
-  const [kg, setKg] = useState(profile.currentWeightKg);
+  const [kg, setKg] = useState(
+    profile.currentWeightKg > 0 ? profile.currentWeightKg : 70.0,
+  );
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    setKg(profile.currentWeightKg);
+    setKg(profile.currentWeightKg > 0 ? profile.currentWeightKg : 70.0);
   }, [profile.currentWeightKg, open]);
 
-  if (!open) return null;
-
+  const todayStr = getTodayDateStr();
   const targetKcal = GOAL_TARGETS[profile.goalMode].calories;
-  const loggedKcal = meals.reduce((sum, m) => sum + m.calories, 0);
+  const loggedKcal = meals
+    .filter((m) => m.dateStr === todayStr)
+    .reduce((sum, m) => sum + m.calories, 0);
   const remainingKcal = Math.max(0, targetKcal - loggedKcal);
 
   const handleSaveWeight = async () => {
@@ -45,18 +50,28 @@ export const QuickLogSheetModal: React.FC<QuickLogSheetModalProps> = ({
   };
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label="Quick Log"
-      className="fixed inset-0 z-50 flex items-end lg:items-center justify-center bg-dark-surface-dim/80 backdrop-blur-sm"
-      onClick={onClose}
-    >
-      <section
-        aria-label="Quick log menu"
-        onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[430px] rounded-t-xl lg:rounded-xl bg-dark-surface-container border-t lg:border border-dark-outline-variant px-page-margin pt-gutter-md pb-gutter-xl flex flex-col gap-gutter-lg"
-      >
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Quick Log"
+          variants={sheetBackdropVariants}
+          initial="hidden"
+          animate="visible"
+          exit="exit"
+          className="fixed inset-0 z-50 flex items-end lg:items-center justify-center bg-dark-surface-dim/80 backdrop-blur-sm"
+          onClick={onClose}
+        >
+          <motion.section
+            aria-label="Quick log menu"
+            variants={sheetPanelVariants}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-[430px] rounded-t-xl lg:rounded-xl bg-dark-surface-container border-t lg:border border-dark-outline-variant px-page-margin pt-gutter-md pb-gutter-xl flex flex-col gap-gutter-lg"
+          >
         {/* Drag Handle */}
         <div className="w-12 h-1.5 rounded-full bg-dark-outline-variant mx-auto" />
 
@@ -242,7 +257,9 @@ export const QuickLogSheetModal: React.FC<QuickLogSheetModalProps> = ({
             </div>
           </button>
         </div>
-      </section>
-    </div>
+          </motion.section>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 };

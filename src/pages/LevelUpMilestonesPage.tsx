@@ -18,10 +18,13 @@ export const LevelUpMilestonesPage: React.FC<LevelUpMilestonesPageProps> = ({
   const tiers = [
     {
       name: 'Bronze Tier',
-      subtitle: 'Levels 1–5 · Foundation',
+      subtitle:
+        xpProgress.level <= 5
+          ? 'Levels 1–5 · Current'
+          : 'Levels 1–5 · Foundation',
       unlocked: xpProgress.level >= 1,
       current: xpProgress.level <= 5,
-      badge: 'Unlocked',
+      badge: xpProgress.level <= 5 ? `LVL ${xpProgress.level}` : 'Unlocked',
     },
     {
       name: 'Iron Tier',
@@ -31,14 +34,22 @@ export const LevelUpMilestonesPage: React.FC<LevelUpMilestonesPageProps> = ({
           : 'Levels 6–15 · Strength Base',
       unlocked: xpProgress.level >= 6,
       current: xpProgress.level >= 6 && xpProgress.level <= 15,
-      badge: `LVL ${xpProgress.level}`,
+      badge:
+        xpProgress.level >= 6 && xpProgress.level <= 15
+          ? `LVL ${xpProgress.level}`
+          : xpProgress.level > 15
+            ? 'Unlocked'
+            : 'LVL 6',
     },
     {
       name: 'Steel Tier',
-      subtitle: 'Levels 16–30 · 2.5× Bodyweight',
+      subtitle:
+        xpProgress.level >= 16
+          ? 'Levels 16–30 · Current'
+          : 'Levels 16–30 · Peak Strength',
       unlocked: xpProgress.level >= 16,
       current: xpProgress.level >= 16,
-      badge: 'LVL 16',
+      badge: xpProgress.level >= 16 ? `LVL ${xpProgress.level}` : 'LVL 16',
     },
   ];
 
@@ -249,32 +260,40 @@ export const LevelUpMilestonesPage: React.FC<LevelUpMilestonesPageProps> = ({
               Recent XP
             </h2>
 
-            <article className="rounded-lg bg-dark-surface-container border border-dark-outline-variant divide-y divide-dark-outline-variant/60">
-              {xpEvents.slice(0, 10).map((ev) => (
-                <div
-                  key={ev.id}
-                  className="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm"
-                >
-                  <div className="flex flex-col">
-                    <span className="font-headline text-title-md text-dark-on-surface">
-                      {ev.title}
-                    </span>
-                    <span className="font-label text-label-sm text-dark-on-surface-variant">
-                      {ev.subtitle}
+            {xpEvents.length === 0 ? (
+              <article className="rounded-lg bg-dark-surface-container border border-dashed border-dark-outline-variant p-gutter-lg text-center">
+                <p className="font-body text-body-md text-dark-on-surface-variant">
+                  No XP earned yet. Log a weigh-in, lift set, workout, or progress photo to start leveling up from Level 1.
+                </p>
+              </article>
+            ) : (
+              <article className="rounded-lg bg-dark-surface-container border border-dark-outline-variant divide-y divide-dark-outline-variant/60">
+                {xpEvents.slice(0, 10).map((ev) => (
+                  <div
+                    key={ev.id}
+                    className="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm"
+                  >
+                    <div className="flex flex-col">
+                      <span className="font-headline text-title-md text-dark-on-surface">
+                        {ev.title}
+                      </span>
+                      <span className="font-label text-label-sm text-dark-on-surface-variant">
+                        {ev.subtitle}
+                      </span>
+                    </div>
+                    <span
+                      className={`font-mono text-mono-sm tabular-nums ${
+                        ev.xpAmount >= 50
+                          ? 'text-lime-accent'
+                          : 'text-dark-primary'
+                      }`}
+                    >
+                      +{ev.xpAmount} XP
                     </span>
                   </div>
-                  <span
-                    className={`font-mono text-mono-sm tabular-nums ${
-                      ev.xpAmount >= 50
-                        ? 'text-lime-accent'
-                        : 'text-dark-primary'
-                    }`}
-                  >
-                    +{ev.xpAmount} XP
-                  </span>
-                </div>
-              ))}
-            </article>
+                ))}
+              </article>
+            )}
           </section>
         </div>
       </main>

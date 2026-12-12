@@ -111,7 +111,22 @@
         },
         "exercises": {
           "type": "array",
-          "description": "Bounded list (max 15) of prescribed exercises."
+          "description": "Bounded list (max 15) of prescribed exercises, optionally including form note (max 500 chars) and videoUrl (max 1024 chars).",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string", "maxLength": 128 },
+              "name": { "type": "string", "maxLength": 100 },
+              "muscleGroup": { "type": "string", "maxLength": 80 },
+              "category": { "type": "string", "maxLength": 60 },
+              "sets": { "type": "integer" },
+              "reps": { "type": "integer" },
+              "weightKg": { "type": "number" },
+              "rir": { "type": "integer" },
+              "note": { "type": "string", "maxLength": 500 },
+              "videoUrl": { "type": "string", "maxLength": 1024 }
+            }
+          }
         },
         "createdAt": {
           "type": "string",

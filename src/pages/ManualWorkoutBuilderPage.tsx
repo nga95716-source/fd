@@ -2,12 +2,12 @@ import React, { useMemo, useState } from 'react';
 import { useForge } from '../context/ForgeContext';
 import {
   EXERCISE_LIBRARY,
-  formatFullDate,
-  TODAY_DATE_STR,
+  getTodayDateStr,
   WORKOUT_TEMPLATES,
 } from '../data/seedData';
 import type { AppRoute, PrescribedExercise, SplitFocus } from '../types/forge';
 import { BLUEPRINT_LIMITS } from '../types/forge';
+import { AddCustomExerciseModal } from '../components/AddCustomExerciseModal';
 import { MaterialIcon } from '../components/MaterialIcon';
 
 interface ManualWorkoutBuilderPageProps {
@@ -15,50 +15,20 @@ interface ManualWorkoutBuilderPageProps {
   onWorkoutCreated: (workoutId: string) => void;
 }
 
-const INITIAL_DRAFT_EXERCISES: PrescribedExercise[] = [
-  {
-    id: 'draft-ohp',
-    name: 'Barbell Overhead Press',
-    muscleGroup: 'Shoulders',
-    category: 'Compound',
-    sets: 4,
-    reps: 8,
-    weightKg: 52.5,
-    rir: 2,
-  },
-  {
-    id: 'draft-lat-raise',
-    name: 'Dumbbell Lateral Raise',
-    muscleGroup: 'Side Delts',
-    category: 'Isolation',
-    sets: 3,
-    reps: 14,
-    weightKg: 12,
-    rir: 1,
-  },
-  {
-    id: 'draft-dip',
-    name: 'Weighted Dip',
-    muscleGroup: 'Chest & Triceps',
-    category: 'Compound',
-    sets: 3,
-    reps: 10,
-    weightKg: 15,
-    rir: 2,
-  },
-];
-
 export const ManualWorkoutBuilderPage: React.FC<
   ManualWorkoutBuilderPageProps
 > = ({ onNavigate, onWorkoutCreated }) => {
-  const { createManualWorkout, showToast } = useForge();
-  const [workoutName, setWorkoutName] = useState('Push Day B — Hypertrophy');
+  const { createManualWorkout, customExercises, saveCustomExercise, showToast } =
+    useForge();
+  const [workoutName, setWorkoutName] = useState('');
   const [splitFocus, setSplitFocus] = useState<SplitFocus>('Push');
-  const [exercises, setExercises] = useState<PrescribedExercise[]>(
-    INITIAL_DRAFT_EXERCISES,
-  );
+  const [workoutDate, setWorkoutDate] = useState(getTodayDateStr);
+  const [exercises, setExercises] = useState<PrescribedExercise[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [templatesOpen, setTemplatesOpen] = useState(false);
+  const [customModalOpen, setCustomModalOpen] = useState(false);
+  const [editingExercise, setEditingExercise] =
+    useState<PrescribedExercise | null>(null);
   const [saving, setSaving] = useState(false);
 
   const totalSets = useMemo(
@@ -67,16 +37,28 @@ export const ManualWorkoutBuilderPage: React.FC<
   );
   const estDuration = Math.max(20, Math.round(totalSets * 4.5));
 
+  const combinedLibrary = useMemo(() => {
+    const customNames = new Set(
+      customExercises.map((e) => e.name.toLowerCase()),
+    );
+    return [
+      ...customExercises,
+      ...EXERCISE_LIBRARY.filter(
+        (e) => !customNames.has(e.name.toLowerCase()),
+      ),
+    ];
+  }, [customExercises]);
+
   const filteredLibrary = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const existingNames = new Set(exercises.map((e) => e.name.toLowerCase()));
-    const matches = EXERCISE_LIBRARY.filter((item) => {
+    const matches = combinedLibrary.filter((item) => {
       if (q && !`${item.name} ${item.muscleGroup}`.toLowerCase().includes(q)) {
         return false;
       }
       return true;
     });
-    // Put Incline Cable Fly & Rope Overhead Extension first when not searching so it matches Stitch preview!
+    // Put custom exercises + Incline Cable Fly & Rope Overhead Extension first when not searching
     if (!q) {
       const preferredOrder = [
         'Incline Cable Fly',
@@ -85,6 +67,8 @@ export const ManualWorkoutBuilderPage: React.FC<
       return matches
         .filter((m) => !existingNames.has(m.name.toLowerCase()))
         .sort((a, b) => {
+          if (a.isCustom && !b.isCustom) return -1;
+          if (!a.isCustom && b.isCustom) return 1;
           const ia = preferredOrder.indexOf(a.name);
           const ib = preferredOrder.indexOf(b.name);
           if (ia !== -1 && ib !== -1) return ia - ib;
@@ -92,10 +76,10 @@ export const ManualWorkoutBuilderPage: React.FC<
           if (ib !== -1) return 1;
           return 0;
         })
-        .slice(0, 4);
+        .slice(0, 5);
     }
-    return matches.slice(0, 5);
-  }, [exercises, searchQuery]);
+    return matches.slice(0, 6);
+  }, [combinedLibrary, exercises, searchQuery]);
 
   const updateExerciseField = (
     id: string,
@@ -111,7 +95,7 @@ export const ManualWorkoutBuilderPage: React.FC<
     setExercises((prev) => prev.filter((ex) => ex.id !== id));
   };
 
-  const addLibraryExercise = (item: (typeof EXERCISE_LIBRARY)[number]) => {
+  const addLibraryExercise = (item: (typeof combinedLibrary)[number]) => {
     if (exercises.length >= BLUEPRINT_LIMITS.WORKOUT_EXERCISES_MAX) {
       showToast(
         `Maximum ${BLUEPRINT_LIMITS.WORKOUT_EXERCISES_MAX} exercises per workout`,
@@ -130,6 +114,8 @@ export const ManualWorkoutBuilderPage: React.FC<
       prKg: item.prKg,
       cues: item.cues,
       guideImage: item.guideImage,
+      ...(item.note ? { note: item.note } : {}),
+      ...(item.videoUrl ? { videoUrl: item.videoUrl } : {}),
     };
     setExercises((prev) => [...prev, newEx]);
     showToast(`Added ${item.name}`);
@@ -156,9 +142,9 @@ export const ManualWorkoutBuilderPage: React.FC<
     setSaving(true);
     try {
       const id = await createManualWorkout({
-        title: workoutName,
+        title: workoutName || `${splitFocus} Session`,
         split: splitFocus,
-        dateStr: TODAY_DATE_STR,
+        dateStr: workoutDate || getTodayDateStr(),
         durationMin: estDuration,
         exercises,
       });
@@ -257,9 +243,10 @@ export const ManualWorkoutBuilderPage: React.FC<
                   id="workout-name"
                   type="text"
                   maxLength={BLUEPRINT_LIMITS.WORKOUT_TITLE_MAX}
+                  placeholder={`e.g. ${splitFocus} Strength`}
                   value={workoutName}
                   onChange={(e) => setWorkoutName(e.target.value)}
-                  className="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-headline text-title-md px-gutter-md py-gutter-sm focus:border-lime-accent focus:outline-none"
+                  className="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface placeholder-dark-outline font-headline text-title-md px-gutter-md py-gutter-sm focus:border-lime-accent focus:outline-none"
                 />
               </div>
 
@@ -291,14 +278,21 @@ export const ManualWorkoutBuilderPage: React.FC<
               </div>
 
               <div className="grid grid-cols-2 gap-gutter-md pt-gutter-xs border-t border-dark-outline-variant/60">
-                <div className="flex items-center gap-gutter-sm">
+                <div className="flex items-center gap-gutter-xs">
                   <MaterialIcon
                     name="calendar_today"
-                    className="text-title-md text-lime-accent"
+                    className="text-title-md text-lime-accent shrink-0"
                   />
-                  <span className="font-mono text-mono-sm text-dark-on-surface tabular-nums">
-                    {formatFullDate(TODAY_DATE_STR)}
-                  </span>
+                  <label htmlFor="workout-date" className="sr-only">
+                    Workout date
+                  </label>
+                  <input
+                    id="workout-date"
+                    type="date"
+                    value={workoutDate}
+                    onChange={(e) => setWorkoutDate(e.target.value)}
+                    className="bg-transparent border-0 text-dark-on-surface font-mono text-mono-sm tabular-nums p-0 focus:outline-none"
+                  />
                 </div>
                 <div className="flex items-center justify-end gap-gutter-sm">
                   <MaterialIcon
@@ -316,7 +310,24 @@ export const ManualWorkoutBuilderPage: React.FC<
           {/* Quick Add Exercise Picker */}
           <section aria-label="Add exercises">
             <div className="rounded-lg bg-dark-surface-container-low border border-dashed border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
-              <div className="flex items-center gap-gutter-sm">
+              <div className="flex items-center justify-between gap-gutter-sm">
+                <span className="font-headline text-title-md text-dark-on-surface">
+                  Add Exercises
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEditingExercise(null);
+                    setCustomModalOpen(true);
+                  }}
+                  className="min-h-[38px] inline-flex items-center gap-gutter-xs rounded-full bg-lime-accent text-on-lime-accent px-gutter-md py-gutter-xs font-label text-label-md transition-transform active:scale-95 whitespace-nowrap shrink-0"
+                >
+                  <MaterialIcon name="add" className="text-label-lg" />
+                  <span>Custom Exercise</span>
+                </button>
+              </div>
+
+              <div className="flex items-center gap-gutter-sm rounded-md bg-dark-surface-container border border-dark-outline-variant px-gutter-md py-gutter-sm">
                 <MaterialIcon
                   name="search"
                   className="text-title-md text-dark-on-surface-variant"
@@ -329,16 +340,33 @@ export const ManualWorkoutBuilderPage: React.FC<
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search exercises to add..."
+                  placeholder="Search exercises or create your own..."
                   className="w-full bg-transparent border-0 text-dark-on-surface placeholder-dark-outline font-body text-body-md p-0 focus:outline-none"
                 />
               </div>
 
               <div className="flex flex-col gap-gutter-sm pt-gutter-xs border-t border-dark-outline-variant/60">
                 {filteredLibrary.length === 0 ? (
-                  <p className="font-body text-body-md text-dark-on-surface-variant">
-                    No matching exercises found.
-                  </p>
+                  <div className="flex flex-col gap-gutter-sm">
+                    <p className="font-body text-body-md text-dark-on-surface-variant">
+                      No matching exercises found in library.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEditingExercise(null);
+                        setCustomModalOpen(true);
+                      }}
+                      className="min-h-[40px] w-full inline-flex items-center justify-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-primary/50 px-gutter-md py-gutter-xs text-lime-accent font-label text-label-md hover:bg-dark-surface-container-highest"
+                    >
+                      <MaterialIcon name="add" className="text-label-lg" />
+                      <span>
+                        {searchQuery.trim()
+                          ? `Create "${searchQuery.trim()}" with note & video`
+                          : 'Create custom exercise with note & video'}
+                      </span>
+                    </button>
+                  </div>
                 ) : (
                   filteredLibrary.map((item) => (
                     <div
@@ -351,6 +379,8 @@ export const ManualWorkoutBuilderPage: React.FC<
                         </span>
                         <span className="font-label text-label-sm text-dark-on-surface-variant">
                           {item.muscleGroup} · {item.category}
+                          {item.isCustom ? ' · Custom' : ''}
+                          {item.videoUrl ? ' · Video' : ''}
                         </span>
                       </div>
                       <button
@@ -383,28 +413,57 @@ export const ManualWorkoutBuilderPage: React.FC<
             </span>
           </div>
 
-          {exercises.map((ex, idx) => (
+          {exercises.length === 0 ? (
+            <article className="rounded-lg bg-dark-surface-container border border-dashed border-dark-outline-variant p-gutter-xl flex flex-col items-center text-center gap-gutter-sm">
+              <MaterialIcon
+                name="fitness_center"
+                className="text-headline-md text-dark-primary"
+              />
+              <h3 className="font-headline text-title-md text-dark-on-surface">
+                No Exercises Added Yet
+              </h3>
+              <p className="font-body text-body-md text-dark-on-surface-variant text-pretty max-w-sm">
+                Pick from the exercise library, load a quick template, or create a custom exercise with your own notes and video.
+              </p>
+            </article>
+          ) : (
+            exercises.map((ex, idx) => (
             <article
               key={ex.id}
               className="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md"
             >
               <header className="flex items-start justify-between gap-gutter-sm">
-                <div className="flex flex-col gap-gutter-xs">
+                <div className="flex flex-col gap-gutter-xs min-w-0">
                   <h3 className="font-headline text-title-md text-dark-on-surface">
                     {ex.name}
                   </h3>
                   <span className="font-label text-label-sm text-dark-on-surface-variant">
                     {ex.muscleGroup} · {ex.category}
+                    {ex.note ? ' · Has note' : ''}
+                    {ex.videoUrl ? ' · Has video' : ''}
                   </span>
                 </div>
-                <button
-                  type="button"
-                  aria-label={`Remove ${ex.name}`}
-                  onClick={() => removeExercise(ex.id)}
-                  className="min-w-[40px] min-h-[40px] flex items-center justify-center text-dark-on-surface-variant hover:text-dark-error"
-                >
-                  <MaterialIcon name="delete_outline" className="text-title-md" />
-                </button>
+                <div className="flex items-center gap-gutter-xs shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEditingExercise(ex);
+                      setCustomModalOpen(true);
+                    }}
+                    className="min-h-[36px] inline-flex items-center gap-1 rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-sm py-gutter-xs text-dark-primary font-label text-label-sm hover:border-lime-accent whitespace-nowrap"
+                  >
+                    <MaterialIcon name="edit_note" className="text-label-lg" />
+                    <span>Note / Video</span>
+                  </button>
+                  <button
+                    type="button"
+                    aria-label={`Remove ${ex.name}`}
+                    onClick={() => removeExercise(ex.id)}
+                    className="min-w-[40px] min-h-[40px] flex items-center justify-center text-dark-on-surface-variant hover:text-dark-error"
+                  >
+                    <MaterialIcon name="delete_outline" className="text-title-md" />
+                  </button>
+                </div>
               </header>
 
               <div className="grid grid-cols-4 gap-gutter-sm">
@@ -505,8 +564,29 @@ export const ManualWorkoutBuilderPage: React.FC<
                   />
                 </div>
               </div>
+
+              {(ex.note || ex.videoUrl) && (
+                <div className="rounded-md bg-dark-surface-container-low border border-dark-outline-variant/60 px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs">
+                  {ex.note && (
+                    <p className="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                      {ex.note}
+                    </p>
+                  )}
+                  {ex.videoUrl && (
+                    <span className="inline-flex items-center gap-1 font-label text-label-sm text-dark-primary">
+                      <MaterialIcon name="videocam" className="text-label-md" />
+                      <span>
+                        {ex.videoUrl.startsWith('local-video://')
+                          ? 'Device video attached'
+                          : 'Form video link attached'}
+                      </span>
+                    </span>
+                  )}
+                </div>
+              )}
             </article>
-          ))}
+          ))
+          )}
         </section>
       </main>
 
@@ -521,6 +601,39 @@ export const ManualWorkoutBuilderPage: React.FC<
           <span>{saving ? 'Saving…' : 'Save Workout (+30 XP)'}</span>
         </button>
       </footer>
+
+      <AddCustomExerciseModal
+        open={customModalOpen}
+        onClose={() => {
+          setCustomModalOpen(false);
+          setEditingExercise(null);
+        }}
+        initialName={editingExercise ? '' : searchQuery.trim()}
+        editingExercise={editingExercise}
+        onSaveExercise={(savedEx, shouldSaveToLib, libraryItem) => {
+          if (editingExercise) {
+            setExercises((prev) =>
+              prev.map((item) =>
+                item.id === editingExercise.id ? savedEx : item,
+              ),
+            );
+            showToast(`Updated ${savedEx.name}`);
+            return;
+          }
+          if (exercises.length >= BLUEPRINT_LIMITS.WORKOUT_EXERCISES_MAX) {
+            showToast(
+              `Maximum ${BLUEPRINT_LIMITS.WORKOUT_EXERCISES_MAX} exercises per workout`,
+            );
+            return;
+          }
+          setExercises((prev) => [...prev, savedEx]);
+          if (shouldSaveToLib && libraryItem) {
+            saveCustomExercise(libraryItem);
+          }
+          setSearchQuery('');
+          showToast(`Added ${savedEx.name}`);
+        }}
+      />
     </div>
   );
 };

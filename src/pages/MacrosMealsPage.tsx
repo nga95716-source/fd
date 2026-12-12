@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useForge } from '../context/ForgeContext';
-import { GOAL_TARGETS, MEAL_IDEAS } from '../data/seedData';
+import { getTodayDateStr, GOAL_TARGETS, MEAL_IDEAS } from '../data/seedData';
+import { sheetBackdropVariants, sheetPanelVariants } from '../lib/motion';
 import type { GoalMode } from '../types/forge';
 import { BLUEPRINT_LIMITS } from '../types/forge';
 import { MaterialIcon } from '../components/MaterialIcon';
@@ -12,7 +14,7 @@ interface MacrosMealsPageProps {
 export const MacrosMealsPage: React.FC<MacrosMealsPageProps> = ({
   logMealSignal,
 }) => {
-  const { profile, meals, setGoalMode, logMeal } = useForge();
+  const { profile, meals, setGoalMode, logMeal, deleteMeal } = useForge();
   const [logModalOpen, setLogModalOpen] = useState(false);
 
   const [mealName, setMealName] = useState('');
@@ -27,10 +29,16 @@ export const MacrosMealsPage: React.FC<MacrosMealsPageProps> = ({
     }
   }, [logMealSignal]);
 
+  const todayStr = getTodayDateStr();
   const target = GOAL_TARGETS[profile.goalMode];
 
+  const todaysMeals = useMemo(
+    () => meals.filter((m) => m.dateStr === todayStr),
+    [meals, todayStr],
+  );
+
   const totals = useMemo(() => {
-    return meals.reduce(
+    return todaysMeals.reduce(
       (acc, m) => ({
         calories: acc.calories + m.calories,
         proteinG: acc.proteinG + m.proteinG,
@@ -39,7 +47,7 @@ export const MacrosMealsPage: React.FC<MacrosMealsPageProps> = ({
       }),
       { calories: 0, proteinG: 0, carbsG: 0, fatG: 0 },
     );
-  }, [meals]);
+  }, [todaysMeals]);
 
   const kcalLeft = Math.max(0, target.calories - totals.calories);
   const proteinLeft = Math.max(0, target.proteinG - totals.proteinG);
@@ -165,7 +173,9 @@ export const MacrosMealsPage: React.FC<MacrosMealsPageProps> = ({
                     {target.calories.toLocaleString()}
                   </span>
                   <span className="font-label text-label-sm text-dark-on-surface-variant">
-                    {profile.currentWeightKg.toFixed(1)} kg target
+                    {profile.currentWeightKg > 0
+                      ? `${profile.currentWeightKg.toFixed(1)} kg · ${profile.goalMode}`
+                      : `${profile.goalMode} target`}
                   </span>
                 </div>
               </header>
@@ -243,26 +253,47 @@ export const MacrosMealsPage: React.FC<MacrosMealsPageProps> = ({
               Logged Today
             </h2>
 
-            <article className="rounded-lg bg-dark-surface-container border border-dark-outline-variant divide-y divide-dark-outline-variant/60">
-              {meals.map((meal) => (
-                <div
-                  key={meal.id}
-                  className="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm"
-                >
-                  <div className="flex flex-col">
-                    <span className="font-headline text-title-md text-dark-on-surface">
-                      {meal.name}
-                    </span>
-                    <span className="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">
-                      {meal.proteinG}g P · {meal.carbsG}g C · {meal.fatG}g F
-                    </span>
+            {todaysMeals.length === 0 ? (
+              <article className="rounded-lg bg-dark-surface-container border border-dashed border-dark-outline-variant p-gutter-lg text-center">
+                <p className="font-body text-body-md text-dark-on-surface-variant">
+                  No meals logged today. Tap Log Meal or pick an idea to track today&apos;s intake.
+                </p>
+              </article>
+            ) : (
+              <article className="rounded-lg bg-dark-surface-container border border-dark-outline-variant divide-y divide-dark-outline-variant/60">
+                {todaysMeals.map((meal) => (
+                  <div
+                    key={meal.id}
+                    className="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm"
+                  >
+                    <div className="flex flex-col min-w-0">
+                      <span className="font-headline text-title-md text-dark-on-surface truncate">
+                        {meal.name}
+                      </span>
+                      <span className="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">
+                        {meal.proteinG}g P · {meal.carbsG}g C · {meal.fatG}g F
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-gutter-xs shrink-0">
+                      <span className="font-mono text-mono-md text-dark-on-surface tabular-nums">
+                        {meal.calories} kcal
+                      </span>
+                      <button
+                        type="button"
+                        aria-label={`Delete ${meal.name}`}
+                        onClick={() => void deleteMeal(meal.id)}
+                        className="w-8 h-8 rounded-full flex items-center justify-center text-dark-on-surface-variant hover:text-dark-error"
+                      >
+                        <MaterialIcon
+                          name="delete_outline"
+                          className="text-label-lg"
+                        />
+                      </button>
+                    </div>
                   </div>
-                  <span className="font-mono text-mono-md text-dark-on-surface tabular-nums">
-                    {meal.calories} kcal
-                  </span>
-                </div>
-              ))}
-            </article>
+                ))}
+              </article>
+            )}
           </section>
         </div>
 
@@ -337,19 +368,28 @@ export const MacrosMealsPage: React.FC<MacrosMealsPageProps> = ({
       </main>
 
       {/* Log Custom Meal Modal */}
-      {logModalOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Log meal"
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-dark-surface-dim/80 backdrop-blur-sm"
-          onClick={() => setLogModalOpen(false)}
-        >
-          <form
-            onSubmit={handleLogCustomMeal}
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[430px] rounded-t-xl sm:rounded-xl bg-dark-surface-container border border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-md"
+      <AnimatePresence>
+        {logModalOpen && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Log meal"
+            variants={sheetBackdropVariants}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-dark-surface-dim/80 backdrop-blur-sm"
+            onClick={() => setLogModalOpen(false)}
           >
+            <motion.form
+              onSubmit={handleLogCustomMeal}
+              variants={sheetPanelVariants}
+              initial="hidden"
+              animate="visible"
+              exit="exit"
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-[430px] rounded-t-xl sm:rounded-xl bg-dark-surface-container border border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-md"
+            >
             <header className="flex items-center justify-between">
               <div className="flex flex-col">
                 <span className="font-label text-label-sm text-dark-primary">
@@ -464,9 +504,10 @@ export const MacrosMealsPage: React.FC<MacrosMealsPageProps> = ({
             >
               {saving ? 'Logging…' : 'Save Meal'}
             </button>
-          </form>
-        </div>
-      )}
+            </motion.form>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

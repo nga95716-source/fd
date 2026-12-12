@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { usePWAInstall } from '../hooks/usePWAInstall';
+import { sheetBackdropVariants, sheetPanelVariants } from '../lib/motion';
 import { MaterialIcon } from './MaterialIcon';
 
 interface PWAInstallButtonProps {
@@ -43,18 +45,27 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
         <span>{isInstallable ? 'Install Android App' : 'Install App'}</span>
       </button>
 
-      {showGuide && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Install Forge app"
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-dark-surface-dim/80 backdrop-blur-sm p-0 sm:p-4"
-          onClick={() => setShowGuide(false)}
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[430px] rounded-t-xl sm:rounded-xl bg-dark-surface-container border border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-md"
+      <AnimatePresence>
+        {showGuide && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Install Forge app"
+            variants={sheetBackdropVariants}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-dark-surface-dim/80 backdrop-blur-sm p-0 sm:p-4"
+            onClick={() => setShowGuide(false)}
           >
+            <motion.div
+              variants={sheetPanelVariants}
+              initial="hidden"
+              animate="visible"
+              exit="exit"
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-[430px] rounded-t-xl sm:rounded-xl bg-dark-surface-container border border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-md"
+            >
             <header className="flex items-center justify-between gap-gutter-md">
               <div className="flex flex-col">
                 <span className="font-label text-label-sm text-dark-primary">
@@ -130,9 +141,10 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
             >
               Got It
             </button>
-          </div>
-        </div>
-      )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 };

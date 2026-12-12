@@ -18,6 +18,8 @@ export const BLUEPRINT_LIMITS = {
   WORKOUT_TITLE_MAX: 100,
   WORKOUT_EXERCISES_MAX: 15,
   EXERCISE_NAME_MAX: 100,
+  EXERCISE_NOTE_MAX: 500,
+  EXERCISE_VIDEO_URL_MAX: 1024,
   WEIGHT_NOTE_MAX: 120,
   TIME_STR_MAX: 40,
   PHOTO_LABEL_MAX: 40,
@@ -52,6 +54,8 @@ export interface PrescribedExercise {
   prKg?: number;
   cues?: string[];
   guideImage?: string;
+  note?: string;
+  videoUrl?: string;
 }
 
 export interface Workout {
@@ -128,6 +132,9 @@ export interface ExerciseLibraryItem {
   prKg: number;
   cues: string[];
   guideImage: string;
+  note?: string;
+  videoUrl?: string;
+  isCustom?: boolean;
 }
 
 export interface MealIdea {

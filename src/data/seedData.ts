@@ -33,17 +33,101 @@ export const GOAL_TARGETS: Record<
   'Muscle Gain': { calories: 2850, proteinG: 185, carbsG: 345, fatG: 80 },
 };
 
-export const TODAY_DATE_STR = '2026-12-11';
+export function getTodayDateStr(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
 
-export const CALENDAR_WEEK_DAYS = [
-  { dateStr: '2026-12-06', dayLetter: 'S', dayNum: '06', trained: false },
-  { dateStr: '2026-12-07', dayLetter: 'M', dayNum: '07', trained: true },
-  { dateStr: '2026-12-08', dayLetter: 'T', dayNum: '08', trained: true },
-  { dateStr: '2026-12-09', dayLetter: 'W', dayNum: '09', trained: false },
-  { dateStr: '2026-12-10', dayLetter: 'T', dayNum: '10', trained: true },
-  { dateStr: '2026-12-11', dayLetter: 'F', dayNum: '11', trained: true },
-  { dateStr: '2026-12-12', dayLetter: 'S', dayNum: '12', trained: false },
-];
+export function offsetDateStr(dateStr: string, deltaDays: number): string {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const dt = new Date(Date.UTC(y || 2026, (m || 1) - 1, (d || 1) + deltaDays));
+  const yy = dt.getUTCFullYear();
+  const mm = String(dt.getUTCMonth() + 1).padStart(2, '0');
+  const dd = String(dt.getUTCDate()).padStart(2, '0');
+  return `${yy}-${mm}-${dd}`;
+}
+
+export function getWeekCalendar(
+  weekOffset = 0,
+  activeDates: Set<string> = new Set(),
+): {
+  label: string;
+  days: Array<{
+    dateStr: string;
+    dayLetter: string;
+    dayNum: string;
+    trained: boolean;
+  }>;
+} {
+  const todayStr = getTodayDateStr();
+  const [y, m, d] = todayStr.split('-').map(Number);
+  const todayUtc = new Date(Date.UTC(y, m - 1, d));
+  const dayOfWeek = todayUtc.getUTCDay(); // 0 = Sun
+  const sundayOffset = -dayOfWeek + weekOffset * 7;
+
+  const dayLetters = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+  const monthNames = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
+  ];
+
+  const days = Array.from({ length: 7 }, (_, i) => {
+    const dateStr = offsetDateStr(todayStr, sundayOffset + i);
+    const [, , dd] = dateStr.split('-');
+    return {
+      dateStr,
+      dayLetter: dayLetters[i],
+      dayNum: dd,
+      trained: activeDates.has(dateStr),
+    };
+  });
+
+  const firstParts = days[0].dateStr.split('-').map(Number);
+  const lastParts = days[6].dateStr.split('-').map(Number);
+  const firstLabel = `${monthNames[firstParts[1] - 1]} ${firstParts[0]}`;
+  const lastLabel = `${monthNames[lastParts[1] - 1]} ${lastParts[0]}`;
+  const label =
+    firstParts[1] === lastParts[1]
+      ? firstLabel
+      : firstParts[0] === lastParts[0]
+        ? `${monthNames[firstParts[1] - 1]} – ${monthNames[lastParts[1] - 1]} ${lastParts[0]}`
+        : `${firstLabel} – ${lastLabel}`;
+
+  return { label, days };
+}
+
+export function computeStreakDays(
+  activeDates: Iterable<string>,
+  todayStr = getTodayDateStr(),
+): number {
+  const dateSet = new Set(activeDates);
+  if (dateSet.size === 0) return 0;
+
+  let cursor = dateSet.has(todayStr)
+    ? todayStr
+    : offsetDateStr(todayStr, -1);
+  if (!dateSet.has(cursor)) return 0;
+
+  let streak = 0;
+  while (dateSet.has(cursor) && streak < 36500) {
+    streak += 1;
+    cursor = offsetDateStr(cursor, -1);
+  }
+  return streak;
+}
 
 export const EXERCISE_LIBRARY: ExerciseLibraryItem[] = [
   {
@@ -52,9 +136,9 @@ export const EXERCISE_LIBRARY: ExerciseLibraryItem[] = [
     category: 'Compound',
     defaultSets: 4,
     defaultReps: 6,
-    defaultWeightKg: 82.5,
+    defaultWeightKg: 60.0,
     defaultRir: 2,
-    prKg: 85.0,
+    prKg: 0,
     guideImage: STITCH_IMAGES.exerciseBenchForm,
     cues: [
       'Pin shoulder blades down and back; keep feet planted flat.',
@@ -68,9 +152,9 @@ export const EXERCISE_LIBRARY: ExerciseLibraryItem[] = [
     category: 'Compound',
     defaultSets: 3,
     defaultReps: 10,
-    defaultWeightKg: 30.0,
-    defaultRir: 1,
-    prKg: 32.5,
+    defaultWeightKg: 20.0,
+    defaultRir: 2,
+    prKg: 0,
     guideImage: STITCH_IMAGES.workoutUpperPower,
     cues: [
       'Set the bench to 30° and retract scapulae before pressing.',
@@ -84,9 +168,9 @@ export const EXERCISE_LIBRARY: ExerciseLibraryItem[] = [
     category: 'Isolation',
     defaultSets: 3,
     defaultReps: 12,
-    defaultWeightKg: 27.5,
+    defaultWeightKg: 20.0,
     defaultRir: 2,
-    prKg: 32.0,
+    prKg: 0,
     guideImage: STITCH_IMAGES.workoutUpperPower,
     cues: [
       'Lock upper arms vertically against your ribcage.',
@@ -100,9 +184,9 @@ export const EXERCISE_LIBRARY: ExerciseLibraryItem[] = [
     category: 'Isolation',
     defaultSets: 3,
     defaultReps: 12,
-    defaultWeightKg: 14.0,
-    defaultRir: 1,
-    prKg: 17.5,
+    defaultWeightKg: 10.0,
+    defaultRir: 2,
+    prKg: 0,
     guideImage: STITCH_IMAGES.exerciseBenchForm,
     cues: [
       'Keep a soft 15° bend in both elbows throughout the arc.',
@@ -116,9 +200,9 @@ export const EXERCISE_LIBRARY: ExerciseLibraryItem[] = [
     category: 'Isolation',
     defaultSets: 3,
     defaultReps: 12,
-    defaultWeightKg: 22.5,
+    defaultWeightKg: 17.5,
     defaultRir: 2,
-    prKg: 27.5,
+    prKg: 0,
     guideImage: STITCH_IMAGES.workoutUpperPower,
     cues: [
       'Brace your core and lean forward slightly from the hips.',
@@ -132,9 +216,9 @@ export const EXERCISE_LIBRARY: ExerciseLibraryItem[] = [
     category: 'Compound',
     defaultSets: 4,
     defaultReps: 8,
-    defaultWeightKg: 52.5,
+    defaultWeightKg: 40.0,
     defaultRir: 2,
-    prKg: 57.5,
+    prKg: 0,
     guideImage: STITCH_IMAGES.workoutUpperPower,
     cues: [
       'Squeeze glutes and brace abs before unracking.',
@@ -148,9 +232,9 @@ export const EXERCISE_LIBRARY: ExerciseLibraryItem[] = [
     category: 'Isolation',
     defaultSets: 3,
     defaultReps: 14,
-    defaultWeightKg: 12.0,
-    defaultRir: 1,
-    prKg: 15.0,
+    defaultWeightKg: 8.0,
+    defaultRir: 2,
+    prKg: 0,
     guideImage: STITCH_IMAGES.workoutUpperPower,
     cues: [
       'Lead with the elbows in the scapular plane, 30° forward.',
@@ -164,9 +248,9 @@ export const EXERCISE_LIBRARY: ExerciseLibraryItem[] = [
     category: 'Compound',
     defaultSets: 3,
     defaultReps: 10,
-    defaultWeightKg: 15.0,
+    defaultWeightKg: 0,
     defaultRir: 2,
-    prKg: 25.0,
+    prKg: 0,
     guideImage: STITCH_IMAGES.exerciseBenchForm,
     cues: [
       'Lean torso forward ~20° for chest emphasis.',
@@ -180,9 +264,9 @@ export const EXERCISE_LIBRARY: ExerciseLibraryItem[] = [
     category: 'Compound',
     defaultSets: 4,
     defaultReps: 8,
-    defaultWeightKg: 12.5,
+    defaultWeightKg: 0,
     defaultRir: 2,
-    prKg: 20.0,
+    prKg: 0,
     guideImage: STITCH_IMAGES.workoutUpperPower,
     cues: [
       'Initiate from a full dead hang by depressing shoulder blades.',
@@ -196,9 +280,9 @@ export const EXERCISE_LIBRARY: ExerciseLibraryItem[] = [
     category: 'Compound',
     defaultSets: 4,
     defaultReps: 6,
-    defaultWeightKg: 115.0,
+    defaultWeightKg: 80.0,
     defaultRir: 2,
-    prKg: 125.0,
+    prKg: 0,
     guideImage: STITCH_IMAGES.workoutUpperPower,
     cues: [
       'Take a deep diaphragmatic brace before unlocking knees.',
@@ -343,289 +427,28 @@ export const WORKOUT_TEMPLATES: Array<{
 ];
 
 export const INITIAL_PROFILE: UserProfile = {
-  uid: 'demo-athlete',
-  displayName: 'Alex',
+  uid: 'local-athlete',
+  displayName: 'Athlete',
   photoUrl: STITCH_IMAGES.avatarAthlete,
   goalMode: 'Lean Recomp',
-  xp: 1420,
-  level: 12,
-  streakDays: 14,
-  currentWeightKg: 74.8,
-  seeded: true,
+  xp: 0,
+  level: 1,
+  streakDays: 0,
+  currentWeightKg: 0,
+  seeded: false,
 };
 
-export const INITIAL_WORKOUTS: Workout[] = [
-  {
-    id: 'wk-upper-power',
-    ownerId: 'demo-athlete',
-    title: 'Upper Body Power',
-    split: 'Push',
-    dateStr: TODAY_DATE_STR,
-    durationMin: 45,
-    completed: false,
-    exercises: [
-      {
-        id: 'ex-bench',
-        name: 'Barbell Bench Press',
-        muscleGroup: 'Chest',
-        category: 'Compound',
-        sets: 3,
-        reps: 6,
-        weightKg: 82.5,
-        rir: 2,
-        prKg: 85.0,
-        guideImage: STITCH_IMAGES.exerciseBenchForm,
-        cues: [
-          'Pin shoulder blades down and back; keep feet planted flat.',
-          'Lower the bar to mid-chest over 2 seconds with elbows at 45°.',
-          'Drive straight up and stop with 1–2 reps in reserve (RIR).',
-        ],
-      },
-      {
-        id: 'ex-incline-db',
-        name: 'Incline DB Press',
-        muscleGroup: 'Upper Chest',
-        category: 'Compound',
-        sets: 3,
-        reps: 10,
-        weightKg: 30.0,
-        rir: 1,
-        prKg: 32.5,
-        guideImage: STITCH_IMAGES.workoutUpperPower,
-        cues: [
-          'Set the bench to 30° and retract scapulae before pressing.',
-          'Lower dumbbells outside upper chest until deep stretch.',
-          'Press smoothly toward the midline without locking out hard.',
-        ],
-      },
-      {
-        id: 'ex-cable-pushdown',
-        name: 'Cable Tricep Pushdown',
-        muscleGroup: 'Triceps',
-        category: 'Isolation',
-        sets: 3,
-        reps: 12,
-        weightKg: 27.5,
-        rir: 2,
-        prKg: 32.0,
-        guideImage: STITCH_IMAGES.workoutUpperPower,
-        cues: [
-          'Lock upper arms vertically against your ribcage.',
-          'Extend down fully and squeeze the lateral triceps head.',
-          'Control the return up to 90° elbow flexion.',
-        ],
-      },
-    ],
-  },
-  {
-    id: 'wk-pull-strength',
-    ownerId: 'demo-athlete',
-    title: 'Posterior Chain & Pull',
-    split: 'Pull',
-    dateStr: '2026-12-10',
-    durationMin: 50,
-    completed: true,
-    exercises: [
-      {
-        id: 'ex-pullup',
-        name: 'Weighted Pull-Up',
-        muscleGroup: 'Lats & Upper Back',
-        category: 'Compound',
-        sets: 4,
-        reps: 8,
-        weightKg: 12.5,
-        rir: 2,
-        prKg: 20.0,
-      },
-    ],
-  },
-  {
-    id: 'wk-legs-hypertrophy',
-    ownerId: 'demo-athlete',
-    title: 'Lower Body Power',
-    split: 'Legs',
-    dateStr: '2026-12-08',
-    durationMin: 55,
-    completed: true,
-    exercises: [
-      {
-        id: 'ex-squat',
-        name: 'Barbell Back Squat',
-        muscleGroup: 'Quads & Glutes',
-        category: 'Compound',
-        sets: 4,
-        reps: 6,
-        weightKg: 115.0,
-        rir: 2,
-        prKg: 125.0,
-      },
-    ],
-  },
-];
+export const INITIAL_WORKOUTS: Workout[] = [];
 
-export const INITIAL_LIFT_SETS: LiftSet[] = [
-  {
-    id: 'set-bench-1',
-    ownerId: 'demo-athlete',
-    workoutId: 'wk-upper-power',
-    exerciseName: 'Barbell Bench Press',
-    weightKg: 80.0,
-    reps: 8,
-    rir: 2,
-    isPr: false,
-    dateStr: TODAY_DATE_STR,
-  },
-  {
-    id: 'set-bench-2',
-    ownerId: 'demo-athlete',
-    workoutId: 'wk-upper-power',
-    exerciseName: 'Barbell Bench Press',
-    weightKg: 82.5,
-    reps: 6,
-    rir: 2,
-    isPr: false,
-    dateStr: TODAY_DATE_STR,
-  },
-];
+export const INITIAL_LIFT_SETS: LiftSet[] = [];
 
-export const INITIAL_WEIGHT_LOGS: WeightLog[] = [
-  {
-    id: 'wl-2026-12-11',
-    ownerId: 'demo-athlete',
-    weightKg: 74.8,
-    deltaKg: -0.2,
-    dateStr: '2026-12-11',
-    timeStr: '07:20',
-    note: 'Morning fasted',
-  },
-  {
-    id: 'wl-2026-12-09',
-    ownerId: 'demo-athlete',
-    weightKg: 75.0,
-    deltaKg: -0.1,
-    dateStr: '2026-12-09',
-    timeStr: '07:15',
-    note: 'Morning fasted',
-  },
-  {
-    id: 'wl-2026-12-04',
-    ownerId: 'demo-athlete',
-    weightKg: 75.1,
-    deltaKg: -0.3,
-    dateStr: '2026-12-04',
-    timeStr: 'Photo check-in',
-    note: 'Front & side check-in',
-  },
-  {
-    id: 'wl-2026-11-29',
-    ownerId: 'demo-athlete',
-    weightKg: 75.4,
-    deltaKg: 0.0,
-    dateStr: '2026-11-29',
-    timeStr: '07:35',
-    note: 'Morning fasted',
-  },
-  {
-    id: 'wl-2026-11-10',
-    ownerId: 'demo-athlete',
-    weightKg: 76.0,
-    deltaKg: -0.4,
-    dateStr: '2026-11-10',
-    timeStr: '07:25',
-    note: 'Mid-block check',
-  },
-  {
-    id: 'wl-2026-10-15',
-    ownerId: 'demo-athlete',
-    weightKg: 76.8,
-    deltaKg: -0.4,
-    dateStr: '2026-10-15',
-    timeStr: 'Photo check-in',
-    note: 'Baseline check-in',
-  },
-  {
-    id: 'wl-2026-10-01',
-    ownerId: 'demo-athlete',
-    weightKg: 77.2,
-    deltaKg: 0.0,
-    dateStr: '2026-10-01',
-    timeStr: '07:30',
-    note: 'Start of block',
-  },
-];
+export const INITIAL_WEIGHT_LOGS: WeightLog[] = [];
 
-export const INITIAL_PROGRESS_PHOTOS: ProgressPhoto[] = [
-  {
-    id: 'ph-2026-12-04',
-    ownerId: 'demo-athlete',
-    dateStr: '2026-12-04',
-    label: 'Dec 04',
-    weightKg: 75.1,
-    imageUrl: STITCH_IMAGES.progressCheckinLatest,
-    note: 'Leaner waist, upper chest fullness holding steady',
-  },
-  {
-    id: 'ph-2026-10-15',
-    ownerId: 'demo-athlete',
-    dateStr: '2026-10-15',
-    label: 'Oct 15',
-    weightKg: 77.2,
-    imageUrl: STITCH_IMAGES.progressCheckinOlder,
-    note: 'Baseline start of recomp phase',
-  },
-];
+export const INITIAL_PROGRESS_PHOTOS: ProgressPhoto[] = [];
 
-export const INITIAL_MEALS: MealLog[] = [
-  {
-    id: 'meal-1',
-    ownerId: 'demo-athlete',
-    name: 'Egg Whites & Oats',
-    proteinG: 42,
-    carbsG: 68,
-    fatG: 14,
-    calories: 565,
-    dateStr: TODAY_DATE_STR,
-  },
-  {
-    id: 'meal-2',
-    ownerId: 'demo-athlete',
-    name: 'Salmon Poke Bowl',
-    proteinG: 52,
-    carbsG: 82,
-    fatG: 24,
-    calories: 750,
-    dateStr: TODAY_DATE_STR,
-  },
-  {
-    id: 'meal-3',
-    ownerId: 'demo-athlete',
-    name: 'Post-Lift Shake & Banana',
-    proteinG: 54,
-    carbsG: 60,
-    fatG: 16,
-    calories: 625,
-    dateStr: TODAY_DATE_STR,
-  },
-];
+export const INITIAL_MEALS: MealLog[] = [];
 
-export const INITIAL_XP_EVENTS: XpEvent[] = [
-  {
-    id: 'xp-1',
-    ownerId: 'demo-athlete',
-    title: 'Bench Press PR · 85.0 kg',
-    subtitle: 'Dec 10 · Upper Body Power',
-    xpAmount: 50,
-    category: 'pr',
-  },
-  {
-    id: 'xp-2',
-    ownerId: 'demo-athlete',
-    title: 'Morning Weigh-In · 74.8 kg',
-    subtitle: 'Dec 11 · 14d Streak Bonus',
-    xpAmount: 15,
-    category: 'weighin',
-  },
-];
+export const INITIAL_XP_EVENTS: XpEvent[] = [];
 
 export function formatShortDate(dateStr: string): string {
   const parts = dateStr.split('-');
@@ -645,7 +468,7 @@ export function formatShortDate(dateStr: string): string {
     'Dec',
   ];
   const m = Number(parts[1]) - 1;
-  return `${months[m] ?? 'Dec'} ${parts[2]}`;
+  return `${months[m] ?? 'Jan'} ${parts[2]}`;
 }
 
 export function formatFullDate(dateStr: string): string {
@@ -666,7 +489,7 @@ export function formatFullDate(dateStr: string): string {
     'Dec',
   ];
   const m = Number(parts[1]) - 1;
-  return `${months[m] ?? 'Dec'} ${parts[2]}, ${parts[0]}`;
+  return `${months[m] ?? 'Jan'} ${parts[2]}, ${parts[0]}`;
 }
 
 export function getTierForLevel(level: number): {
@@ -685,19 +508,14 @@ export function getLevelXpProgress(xp: number): {
   percent: number;
   xpToNext: number;
 } {
-  // Level 12 spans 1,000 -> 2,000? Notice in Stitch:
-  // "Level 12 · Iron Tier" and "1,420 / 2,000 XP", "580 XP to Level 13", bar width 71% (1420/2000 = 0.71!)
-  // Let's keep XP bar directly showing xp within the 2,000 XP threshold per tier/level milestone so 1420 / 2000 = 71% and 580 to Level 13!
-  const levelSpanXp = 2000;
-  const level = Math.max(12, 12 + Math.floor((xp - 1420 + 1420) / levelSpanXp) - 0);
-  // Wait: if xp < 2000 -> level 12; if xp >= 2000 -> level 13 + floor((xp - 2000)/2000)
-  const computedLevel = xp < 2000 ? 12 : 13 + Math.floor((xp - 2000) / levelSpanXp);
-  const currentLevelXp = xp < 2000 ? xp : ((xp - 2000) % levelSpanXp);
+  const levelSpanXp = 250;
+  const safeXp = Math.max(0, Math.round(xp));
+  const level = Math.floor(safeXp / levelSpanXp) + 1;
+  const currentLevelXp = safeXp % levelSpanXp;
   const percent = Math.min(100, Math.round((currentLevelXp / levelSpanXp) * 100));
-  const xpToNext = Math.max(0, levelSpanXp - currentLevelXp);
-  void level;
+  const xpToNext = levelSpanXp - currentLevelXp;
   return {
-    level: computedLevel,
+    level,
     currentLevelXp,
     levelSpanXp,
     percent,

@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useForge } from '../context/ForgeContext';
+import { sheetBackdropVariants, sheetPanelVariants } from '../lib/motion';
 import { MaterialIcon } from './MaterialIcon';
 
 interface LogWeightModalProps {
@@ -13,19 +15,19 @@ export const LogWeightModal: React.FC<LogWeightModalProps> = ({
 }) => {
   const { profile, logWeight } = useForge();
   const [weightInput, setWeightInput] = useState(
-    profile.currentWeightKg.toFixed(1),
+    profile.currentWeightKg > 0 ? profile.currentWeightKg.toFixed(1) : '',
   );
   const [note, setNote] = useState('Morning fasted');
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     if (open) {
-      setWeightInput(profile.currentWeightKg.toFixed(1));
+      setWeightInput(
+        profile.currentWeightKg > 0 ? profile.currentWeightKg.toFixed(1) : '',
+      );
       setNote('Morning fasted');
     }
   }, [open, profile.currentWeightKg]);
-
-  if (!open) return null;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -41,18 +43,28 @@ export const LogWeightModal: React.FC<LogWeightModalProps> = ({
   };
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label="Log body weight"
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-dark-surface-dim/80 backdrop-blur-sm"
-      onClick={onClose}
-    >
-      <form
-        onSubmit={handleSubmit}
-        onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[430px] rounded-t-xl sm:rounded-xl bg-dark-surface-container border border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-lg"
-      >
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Log body weight"
+          variants={sheetBackdropVariants}
+          initial="hidden"
+          animate="visible"
+          exit="exit"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-dark-surface-dim/80 backdrop-blur-sm"
+          onClick={onClose}
+        >
+          <motion.form
+            onSubmit={handleSubmit}
+            variants={sheetPanelVariants}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-[430px] rounded-t-xl sm:rounded-xl bg-dark-surface-container border border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-lg"
+          >
         <header className="flex items-center justify-between gap-gutter-md">
           <div className="flex flex-col">
             <span className="font-label text-label-sm text-dark-primary">
@@ -87,6 +99,7 @@ export const LogWeightModal: React.FC<LogWeightModalProps> = ({
             min="20"
             max="400"
             required
+            placeholder="70.0"
             value={weightInput}
             onChange={(e) => setWeightInput(e.target.value)}
             className="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-mono text-headline-lg-mobile px-gutter-md py-gutter-sm tabular-nums focus:border-lime-accent focus:outline-none"
@@ -118,7 +131,9 @@ export const LogWeightModal: React.FC<LogWeightModalProps> = ({
         >
           {saving ? 'Saving…' : 'Save Weight (+15 XP)'}
         </button>
-      </form>
-    </div>
+          </motion.form>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 };
